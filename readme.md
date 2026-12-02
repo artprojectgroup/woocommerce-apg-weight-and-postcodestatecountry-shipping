@@ -59,7 +59,7 @@ Añade a WooCommerce el cálculo de los gastos de envío según el peso, dimensi
 - Puedes modificar la etiqueta del método de envío con el filtro `apg_shipping_final_label`.
 - Puedes eliminar el texto previo del tiempo estimado de entrega con el filtro `apg_shipping_delivery`.
 - Totalmente compatible con el plugin [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/).
-- Totalmente compatible con el plugin [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS).
+- Totalmente compatible con los plugins [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) y [Polylang](https://es.wordpress.org/plugins/polylang/).
 - Ayuda contextual en los ajustes del método de envío, que explica cada opción sin salir de la pantalla.
 
 ### Traducciones
@@ -84,6 +84,8 @@ Añade a WooCommerce el cálculo de los gastos de envío según el peso, dimensi
 En nuestro sitio web oficial puede obtener más información sobre [**WC - APG Weight Shipping**](https://artprojectgroup.es/plugins-para-woocommerce/wc-apg-envio-por-peso). 
 
 Tienes la [documentación completa](https://artprojectgroup.es/documentacion/wc-apg-envio-por-peso), con cada ajuste explicado uno a uno.
+
+Y puedes probarlo ya en la [demo](https://demos.artprojectgroup.es/woocommerce-apg-weight-and-postcodestatecountry-shipping/): un WordPress completo que se abre en tu propio navegador, con el plugin ya instalado y configurado.
 
 ### Comentarios
 

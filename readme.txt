@@ -49,7 +49,7 @@ Add to WooCommerce shipping costs calculating based on weight, size and post cod
 * You can modify the shipping method label using the `apg_shipping_final_label` filter.
 * You can remove the previous text of the estimated delivery time with the `apg_shipping_delivery` filter.
 * Fully compatible with [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) plugin.
-* Fully compatible with [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) plugin.
+* Fully compatible with the [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) and [Polylang](https://wordpress.org/plugins/polylang/) plugins.
 * Contextual help on the shipping method settings, explaining every setting without leaving the screen.
 * Contextual help on the shipping method settings, explaining every setting without leaving the screen.
 
@@ -71,6 +71,8 @@ Add to WooCommerce shipping costs calculating based on weight, size and post cod
 On our official website you can learn more about [**WC - APG Weight Shipping**](https://artprojectgroup.com/woocommerce-plugins/wc-apg-weight-shipping). 
 
 You can also read the [full documentation](https://artprojectgroup.com/documentation/wc-apg-weight-shipping), with every setting explained one by one.
+
+Or try it right now in the [live demo](https://demos.artprojectgroup.com/woocommerce-apg-weight-and-postcodestatecountry-shipping/): a complete WordPress that opens in your own browser, with the plugin already installed and set up.
 
 = Comments =
 Don’t forget to leave us your comment on:

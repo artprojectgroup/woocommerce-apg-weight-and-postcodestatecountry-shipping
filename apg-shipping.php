@@ -2,7 +2,7 @@
 /*
 Plugin Name: WC - APG Weight Shipping
 Requires Plugins: woocommerce
-Version: 3.14.1
+Version: 3.15.0
 Plugin URI: https://wordpress.org/plugins/woocommerce-apg-weight-and-postcodestatecountry-shipping/
 Description: Add to WooCommerce the calculation of shipping costs based on the order weight and postcode, province (state) and country of customer's address. Lets you add an unlimited shipping rates. Created from <a href="https://profiles.wordpress.org/andy_p/" target="_blank">Andy_P</a> <a href="https://wordpress.org/plugins/awd-weightcountry-shipping/" target="_blank"><strong>AWD Weight/Country Shipping</strong></a> plugin and the modification of <a href="https://wordpress.org/support/profile/mantish" target="_blank">Mantish</a> published in <a href="https://gist.github.com/Mantish/5658280" target="_blank">GitHub</a>.
 Author URI: https://artprojectgroup.es/
@@ -11,9 +11,8 @@ License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.7
 Requires PHP: 7.4
-Tested up to: 7.2
 WC requires at least: 5.6
-WC tested up to: 11.2.1
+WC tested up to: 11.3.1
 Text Domain: woocommerce-apg-weight-and-postcodestatecountry-shipping
 Domain Path: /languages
 */
@@ -38,10 +37,13 @@ define( 'DIRECCION_apg_shipping', plugin_basename( __FILE__ ) );
  * Constante con la versión actual del plugin.
  * @var string
  */
-define( 'VERSION_apg_shipping', '3.14.1' );
+define( 'VERSION_apg_shipping', '3.15.0' );
 
 // Funciones generales de APG.
 include_once __DIR__ . '/includes/admin/funciones-apg.php';
+
+// Librería de exclusiones: la misma lógica que WC - APG Free Shipping, en una copia propia.
+include_once __DIR__ . '/includes/libreria/class-apg-shipping-exclusiones.php';
 
 // ¿Está activo WooCommerce?.
 if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin( 'woocommerce/woocommerce.php' ) ) {
@@ -72,6 +74,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 		
 		// Cargamos funciones necesarias.
         include_once __DIR__ . '/includes/admin/funciones.php';
+        // Copias de seguridad, migraciones versionadas y tarifas en CSV.
+        include_once __DIR__ . '/includes/admin/configuracion.php';
 
         // Ayuda contextual. Los ajustes de este método viven dentro de la pantalla de ajustes de
         // WooCommerce, y es la propia clase la que comprueba que se está editando una instancia
@@ -858,23 +862,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              * @return WC_Product|false Producto contenedor del pack, o false si no aplica.
              */
             public function apg_shipping_dame_pack_de_envio_unico( $valores ) {
-                if ( empty( $valores[ 'bundled_by' ] ) || is_null( WC()->cart ) ) {
-                    return false;
-                }
-
-                $carrito = WC()->cart->get_cart();
-                $pack    = isset( $carrito[ $valores[ 'bundled_by' ] ][ 'data' ] ) ? $carrito[ $valores[ 'bundled_by' ] ][ 'data' ] : false;
-
-                if ( ! $pack instanceof WC_Product || ! $pack->is_type( 'yith_bundle' ) ) {
-                    return false;
-                }
-
-                // «yes» = los artículos se envían individualmente: cada uno conserva su clase, peso y medidas.
-                if ( 'yes' === $pack->get_meta( '_yith_wcpb_non_bundled_shipping' ) ) {
-                    return false;
-                }
-
-                return $pack;
+                return APG_Shipping_Exclusiones::pack_de_envio_unico( $valores );
             }
 
             /**
@@ -888,22 +876,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 				$this->apg_shipping_obtiene_datos();
 
                 // Validación por roles.
-                $roles_usuario  = wp_get_current_user()->roles;
-
-                if ( ! empty( $this->roles_excluidos ) ) {
-                    $es_invitado    = empty( $roles_usuario );
-
-                    if ( ( $es_invitado && $this->tipo_roles === 'no' && in_array( 'invitado', $this->roles_excluidos ) ) || ( $es_invitado && $this->tipo_roles === 'yes' && !in_array( 'invitado', $this->roles_excluidos ) ) ) { // Usuario invitado.
-                        return false;
-                    }
-
-                    if ( ! $es_invitado ) {
-                        foreach ( $roles_usuario as $rol ) {
-                            if ( ( in_array( $rol, $this->roles_excluidos ) && $this->tipo_roles === 'no' ) || ( !in_array( $rol, $this->roles_excluidos ) && $this->tipo_roles === 'yes' ) ) {
-                                return false;
-                            }
-                        }
-                    }
+                if ( APG_Shipping_Exclusiones::excluido_por_rol( wp_get_current_user()->roles, $this->roles_excluidos, $this->tipo_roles ) ) {
+                    return false;
                 }
                 
 				// Variables.
@@ -919,7 +893,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 				$precio_total       = WC()->cart->get_displayed_subtotal(); // Precio total del pedido.
 
 				// Comprueba si está activo WPML para coger la traducción correcta de la clase de envío.
-				if ( function_exists( 'icl_object_id' ) && ! function_exists( 'pll_the_languages' ) ) {
+				$wpml = function_exists( 'icl_object_id' ) && ! function_exists( 'pll_the_languages' );
+				if ( $wpml ) {
 					global $sitepress;
                     
 					// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
@@ -943,7 +918,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 					}
 
 					// Clase de envío efectiva: los productos internos heredan la clase del pack.
-					$clase_de_envio = ( $pack && $pack->get_shipping_class() ) ? $pack->get_shipping_class() : $producto->get_shipping_class();
+					$clase_de_envio = APG_Shipping_Exclusiones::clase_de_envio( $producto, $pack );
 
 					// Toma el precio del producto.
                     $modo_impuestos = WC()->cart->get_tax_price_display_mode();
@@ -956,102 +931,24 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 						$precio = $producto->get_bundle_price( 'min' ) * $valores[ 'quantity' ];
 					}
 
-					// No atiende a las categorías de producto excluidas.
-					if ( ! empty( $this->categorias_excluidas ) ) {
-						if ( $producto->is_type( 'variation' ) ) {
-							$parent = wc_get_product( $producto->get_parent_id() );
-							if ( ( ! empty( array_intersect( $parent->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'no' ) || 
-								( empty( array_intersect( $parent->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'yes' ) ) {
-								return false;
-							}
-						} else {
-							if ( ( ! empty( array_intersect( $producto->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'no' ) || 
-								( empty( array_intersect( $producto->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'yes' ) ) {
-								return false;
-							}
+					// No atiende a las categorías, etiquetas y atributos excluidos.
+					if ( APG_Shipping_Exclusiones::excluido_por_terminos( $producto, $this->categorias_excluidas, $this->tipo_categorias, 'categorias' ) ||
+						APG_Shipping_Exclusiones::excluido_por_terminos( $producto, $this->etiquetas_excluidas, $this->tipo_etiquetas, 'etiquetas' ) ||
+						APG_Shipping_Exclusiones::excluido_por_atributo( $producto, $valores, $this->atributos_excluidos, $this->tipo_atributos ) ) {
+						// Antes de salir, WPML vuelve al idioma del cliente: si no, el resto de la página
+						// se quedaba en el idioma por defecto.
+						if ( $wpml ) {
+							// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
+							do_action( 'wpml_switch_language', ICL_LANGUAGE_CODE );
 						}
-					}
 
-					// No atiende a las etiquetas de producto excluidas.
-					if ( ! empty( $this->etiquetas_excluidas ) ) {
-						if ( $producto->is_type( 'variation' ) ) {
-							$parent = wc_get_product( $producto->get_parent_id() );
-							if ( ( ! empty( array_intersect( $parent->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'no' ) || 
-								( empty( array_intersect( $parent->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'yes' ) ) {
-								return false;
-							}
-						} else {
-							if ( ( ! empty( array_intersect( $producto->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'no' ) || 
-								( empty( array_intersect( $producto->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'yes' ) ) {
-								return false;
-							}
-						}
-					}
-
-                    // No atiende a los atributos excluidos.
-					if ( ! empty( $this->atributos_excluidos ) ) {
-                        $atributos_excluidos    = [];
-                        $taxonomias             = function_exists( 'wc_get_attribute_taxonomy_names' ) ? wc_get_attribute_taxonomy_names() : [];
-                        if ( is_array( $taxonomias ) ) {
-                            usort( $taxonomias, function( $a, $b ) {
-                                return strlen( $b ) <=> strlen( $a );
-                            } );
-                        } else {
-                            $taxonomias = [];
-                        }
-
-                        foreach ( $this->atributos_excluidos as $atributo_excluido ) {
-                            $atributo_excluido = trim( sanitize_text_field( $atributo_excluido ) );
-                            $encontrado        = false;
-
-                            foreach ( $taxonomias as $taxonomia ) {
-                                $prefijo = $taxonomia . '-';
-                                if ( strpos( $atributo_excluido, $prefijo ) === 0 ) {
-                                    $slug = substr( $atributo_excluido, strlen( $prefijo ) );
-                                    if ( '' !== $slug ) {
-                                        $atributos_excluidos[ $taxonomia ][] = $slug;
-                                    }
-                                    $encontrado = true;
-                                    break;
-                                }
-                            }
-
-                            if ( ! $encontrado ) {
-                                $partes = explode( '-', $atributo_excluido, 2 );
-                                if ( count( $partes ) === 2 && '' !== $partes[ 0 ] && '' !== $partes[ 1 ] ) {
-                                    $atributos_excluidos[ $partes[ 0 ] ][] = $partes[ 1 ];
-                                }
-                            }
-                        }
-
-                        $tiene_atributo_excluido = false;
-                        if ( ! empty( $atributos_excluidos ) ) {
-                            $product_id = $producto->is_type( 'variation' ) ? $producto->get_parent_id() : $producto->get_id();
-                            foreach ( $atributos_excluidos as $taxonomia => $terminos ) {
-                                if ( empty( $terminos ) ) {
-                                    continue;
-                                }
-                                $terminos_producto = wc_get_product_terms( $product_id, $taxonomia, [ 'fields' => 'slugs' ] );
-                                if ( is_wp_error( $terminos_producto ) || empty( $terminos_producto ) ) {
-                                    continue;
-                                }
-                                if ( array_intersect( $terminos_producto, $terminos ) ) {
-                                    $tiene_atributo_excluido = true;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if ( ( $tiene_atributo_excluido && $this->tipo_atributos == 'no' ) ||
-                            ( ! $tiene_atributo_excluido && $this->tipo_atributos == 'yes' ) ) {
-                            return false;
-                        }
+						return false;
 					}
 
 					// No atiende a las clases de envío excluidas.
 					if ( ! empty( $this->clases_excluidas ) ) {
-						if ( ( ( in_array( $clase_de_envio, $this->clases_excluidas ) || ( in_array( "todas", $this->clases_excluidas ) && $clase_de_envio ) ) && $this->tipo_clases == 'no' ) ||
-							( ! in_array( $clase_de_envio, $this->clases_excluidas ) && ! in_array( "todas", $this->clases_excluidas ) && $this->tipo_clases == 'yes' ) ) {
+						if ( ( APG_Shipping_Exclusiones::clase_en_lista( $clase_de_envio, $this->clases_excluidas ) && $this->tipo_clases == 'no' ) ||
+							( APG_Shipping_Exclusiones::clase_fuera_de_lista( $clase_de_envio, $this->clases_excluidas ) && $this->tipo_clases == 'yes' ) ) {
 							$this->reduce_valores( $peso_total, $peso, $productos_totales, $valores, $precio_total, $producto );
 							
 							continue; 
@@ -1116,7 +1013,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 				}
 
 				// Comprobamos si está activo WPML para devolverlo al idioma que estaba activo.
-				if ( function_exists('icl_object_id') && ! function_exists( 'pll_the_languages' ) ) {
+				if ( $wpml ) {
 					// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
 					do_action( 'wpml_switch_language', ICL_LANGUAGE_CODE );
 				}
@@ -1227,8 +1124,9 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                 
                 // Procesa las tarifas programadas.
                 foreach ( $this->tarifas as $opcion ) {
-                    // Divide y limpia espacios.
-                    $partes = preg_split( '~\s*\|\s*~', preg_replace( '/\s+/', '', trim( $opcion ) ) );
+                    // Divide y limpia espacios. La coma decimal se pasa a punto: el coste ya la admitía,
+                    // pero un peso como «1,5» se leía como 1. Ninguna otra parte de una tarifa lleva comas.
+                    $partes = preg_split( '~\s*\|\s*~', str_replace( ',', '.', preg_replace( '/\s+/', '', trim( $opcion ) ) ) );
 
                     // Tarifa incorrecta o salto de línea.
                     if ( count( $partes ) < 2 ) {
@@ -1292,7 +1190,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                     
                     // Asigna pesos.
                     if ( isset( $partes[0] ) ) {
-                        if ( preg_match( '/^(\d+)-(\d+)$/', $partes[ 0 ], $matches ) ) {
+                        // Rango «mínimo-máximo». Con decimales («0.5-2») antes no encajaba y se leía como un máximo de 0.5.
+                        if ( preg_match( '/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/', $partes[ 0 ], $matches ) ) {
                             $tarifa[ 'peso_min' ]   = ( float ) $matches[ 1 ];
                             $tarifa[ 'peso' ]       = ( float ) $matches[ 2 ];
                         } else {
@@ -1751,12 +1650,17 @@ function apg_shipping_desinstalar() {
     global $wpdb;
     
     // Elimina opciones residuales del plugin en desinstalación. Cache no necesaria aquí..
+    // Sin comodín inicial y con los guiones bajos escapados: el patrón anterior también borraba opciones ajenas que contuvieran el nombre.
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '%woocommerce_apg_shipping_%'" );
+    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'woocommerce\_apg\_shipping\_%'" );
     // Borra los transientes antiguos.  Cache no necesaria aquí..
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_apg_shipping_%'" );
+    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_apg\_shipping\_%'" );
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_timeout_apg_shipping_%'" );
+    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_timeout\_apg\_shipping\_%'" );
+    // Copias de seguridad y estado de las migraciones de la configuración.
+    foreach ( [ 'apg_shipping_copias', 'apg_shipping_version_configuracion', 'apg_shipping_aviso_migracion', 'apg_shipping_migrando' ] as $opcion ) {
+        delete_option( $opcion );
+    }
 }
 register_uninstall_hook( __FILE__, 'apg_shipping_desinstalar' );

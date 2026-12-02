@@ -5,9 +5,9 @@ Tags: WooCommerce, Shipping, Weight, Dimensions
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.14.1
+Stable tag: 3.15.0
 WC requires at least: 5.6
-WC tested up to: 11.2.1
+WC tested up to: 11.3.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,6 +30,8 @@ Add to WooCommerce shipping costs calculating based on weight, size and post cod
 * You can now create repetitive rates with a defined maximum number of steps.
 * You can create rates for number of items.
 * You can create rates for cart total.
+* You can export and import the rates of each method in CSV, with every row checked before anything changes.
+* A backup of the settings of each method is kept before every save and every plugin update, and can be restored with one click.
 * You can assign rates to specific shipping classes.
 * You can select the highest shipping class rate instead of the sum of rates.
 * You can choose accept or not weight or dimensions excess.
@@ -48,6 +50,7 @@ Add to WooCommerce shipping costs calculating based on weight, size and post cod
 * You can remove the previous text of the estimated delivery time with the `apg_shipping_delivery` filter.
 * Fully compatible with [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) plugin.
 * Fully compatible with [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) plugin.
+* Contextual help on the shipping method settings, explaining every setting without leaving the screen.
 * Contextual help on the shipping method settings, explaining every setting without leaving the screen.
 
 = Translations =
@@ -96,6 +99,9 @@ You can follow the development of this plugin on [Github](https://github.com/art
 = How do you set up? =
 As the plugin configuration is a bit complex, we have created a tutorial where we explain setup process step by step with a real example. You can visit it on [¿Cómo se configura WooCommerce – APG Weight and Postcode/State/Country Shipping?](https://artprojectgroup.com/how-to-configure-wc-apg-weight-shipping).
 
+= Can I use UK, Canadian or other alphanumeric postcodes? =
+Yes. Postcodes are set in the WooCommerce shipping zone, not in this plugin, and the zone accepts prefixes with an asterisk, such as `SW1*`, and ranges with three dots, alphanumeric ones included, such as `M5A...M5Z`.
+
 = Support =
 If you need help to configuring or installing **WC - APG Weight Shipping**, **Art Project Group** offers its service [**Technical Support**](https://artprojectgroup.com/shop/technical-support). 
 
@@ -106,6 +112,18 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 2. Screenshot of WC - APG Weight Shipping. APG Shipping Tab.
 
 == Changelog ==
+= 3.15.0 =
+* Export and import the shipping rates of each method in CSV: every row is checked and, if any is wrong, nothing changes and the report says which ones and why.
+* Backups of the settings of each method before every save and every plugin update, with a button to restore them.
+* The settings now have their own version: any future change to them is applied only if it checks out, and otherwise the method keeps its settings and the dashboard warns about it.
+* Fixed rates with a decimal range, such as 0.5-2, which were read as a maximum of 0.5, and weights with a decimal comma, such as 1,5, which were read as 1.
+* Fixed the exclusion by attributes on variable products: excluding one value excluded every variation of the product.
+* The exclusion by attributes now works in stores translated with WPML or Polylang, whatever the language of the customer and of the settings.
+* With WPML, a product left out by an exclusion no longer leaves the rest of the page in the default language.
+* The exclusions by role, category, tag, attribute and shipping class now follow the same logic as WC - APG Free Shipping, in a copy of their own: with both plugins active, neither touches the code, cache or settings of the other.
+* Fixed "ship only to the selected roles" for users with several roles: one role outside the list left them without this shipping method.
+* Uninstalling no longer deletes options of other plugins whose name contains the name of this one.
+* Compatible with WooCommerce 11.3.1.
 = 3.14.1 =
 * The links to the website, the documentation, the donation and the support now open in the language of whoever is looking at the screen.
 = 3.14.0 =
@@ -582,6 +600,9 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Initial version.
 
 == Upgrade Notice ==
+= 3.15.0 =
+* Decimal ranges such as 0.5-2 are now read correctly, which can change the shipping cost: review those rates. A decimal comma (1,5), never supported, is now read as 1.5.
+* Attribute exclusions now check each variation and work with WPML and Polylang translations.
 = 3.12.0 =
 * Security update: hardened the AJAX request used by the cart and checkout blocks and escaped the shipping method title and icon URL.
 * Compatible with WooCommerce 11.1 and WordPress 7.2.

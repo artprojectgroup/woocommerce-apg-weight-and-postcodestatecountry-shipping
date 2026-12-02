@@ -11,10 +11,10 @@ Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
 
-Stable tag: 3.14.1
+Stable tag: 3.15.0
 WC requires at least: 5.6
 
-WC tested up to: 11.2.1
+WC tested up to: 11.3.1
 License: GPLv3 or later
 
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -40,6 +40,8 @@ Añade a WooCommerce el cálculo de los gastos de envío según el peso, dimensi
 - Puedes crear tarifas repetitivas con un número máximo de tarifas.
 - Puedes crear tarifas por número de productos.
 - Puedes crear tarifas por total del pedido.
+- Puedes exportar e importar las tarifas de cada método en CSV, con todas las filas comprobadas antes de cambiar nada.
+- Se guarda una copia de los ajustes de cada método antes de cada guardado y de cada actualización del plugin, que se recupera con un botón.
 - Puedes asignar tarifas a clases de envío específicas.
 - Puedes seleccionar la tarifa de clase de envío más cara en lugar de la suma de tarifas.
 - Puedes elegir si aceptar excesos de peso o dimensiones.
@@ -116,6 +118,10 @@ Puedes seguir el desarrollo de este plugin en [Github](https://github.com/artpro
 
 Como la configuración del plugin es un poco compleja, hemos creado un tutorial donde explicamos paso a paso el proceso de configuración con un ejemplo real. Puedes visitarlo en [¿Cómo se configura WooCommerce – APG Weight and Postcode/State/Country Shipping?](https://artprojectgroup.es/como-se-configura-woocommerce-apg-weight-and-postcodestatecountry-shipping).
 
+### ¿Puedo usar códigos postales del Reino Unido, Canadá u otros alfanuméricos?
+
+Sí. Los códigos postales se ponen en la zona de envío de WooCommerce, no en este plugin, y la zona admite prefijos con asterisco, como `SW1*`, y rangos con tres puntos, también alfanuméricos, como `M5A...M5Z`.
+
 ### Soporte técnico
 
 Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Art Project Group** te ofrece su servicio de [**Soporte técnico**](https://artprojectgroup.es/tienda/soporte-tecnico). 
@@ -123,6 +129,19 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 *En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.*
 
 ## Changelog
+
+### 3.15.0
+- Exportación e importación de las tarifas de cada método en CSV: se comprueban todas las filas y, si alguna está mal, no cambia nada y el informe dice cuáles y por qué.
+- Copias de los ajustes de cada método antes de cada guardado y de cada actualización del plugin, con un botón para restaurarlas.
+- Los ajustes tienen ahora su propia versión: cualquier cambio futuro sobre ellos sólo se aplica si cuadra; si no, el método conserva sus ajustes y el escritorio avisa.
+- Corregidas las tarifas con un rango con decimales, como 0.5-2, que se leían como un máximo de 0.5, y los pesos con coma decimal, como 1,5, que se leían como 1.
+- Corregida la exclusión por atributos en productos variables: excluir un valor excluía todas las variaciones del producto.
+- La exclusión por atributos funciona ya en tiendas traducidas con WPML o Polylang, sea cual sea el idioma del cliente y el de los ajustes.
+- Con WPML, un producto que queda fuera por una exclusión ya no deja el resto de la página en el idioma por defecto.
+- Las exclusiones por rol, categoría, etiqueta, atributo y clase de envío siguen ya la misma lógica que WC - APG Free Shipping, en una copia propia: con los dos plugins activos, ninguno toca el código, la caché ni los ajustes del otro.
+- Corregido «enviar sólo a los roles seleccionados» con usuarios de varios roles: un rol fuera de la lista los dejaba sin este método.
+- Desinstalar ya no borra opciones de otros plugins cuyo nombre contenga el de este.
+- Compatible con WooCommerce 11.3.1.
 
 ### 3.14.1
 - Los enlaces a la web, a la documentación, a la donación y al soporte se abren en el idioma de quien mira la pantalla.

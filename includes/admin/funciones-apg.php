@@ -172,6 +172,17 @@ function apg_shipping_estilo() {
     if ( strpos( $request_uri, 'wc-settings&tab=shipping&instance_id' ) !== false || strpos( $request_uri, 'plugins.php' ) !== false ) {
 		wp_enqueue_style( 'apg_shipping_hoja_de_estilo', plugins_url( 'assets/css/style.css', DIRECCION_apg_shipping ), [], VERSION_apg_shipping ); // Carga la hoja de estilo global.
 	}
+    if ( strpos( $request_uri, 'wc-settings&tab=shipping&instance_id' ) !== false ) {
+        // Importación de tarifas en CSV de la pantalla del método.
+		wp_enqueue_script( 'apg_shipping_configuracion', plugins_url( 'assets/js/apg-shipping-configuracion.js', DIRECCION_apg_shipping ), [ 'jquery' ], VERSION_apg_shipping, true );
+		wp_localize_script( 'apg_shipping_configuracion', 'apg_shipping_configuracion', [
+			'ajax_url'  => admin_url( 'admin-ajax.php' ),
+			'nonce'     => wp_create_nonce( 'apg_shipping_importa_csv' ),
+			'sin_csv'   => __( 'Choose a CSV file first.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+			'errores'   => __( 'Nothing has been changed. Fix these rows and import the file again:', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+			'fallo'     => __( 'The file could not be read.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+		] );
+	}
     if ( strpos( $request_uri, 'wc-settings&tab=shipping' ) !== false ) {
 		wp_enqueue_script( 'apg_shipping_script', plugins_url( 'assets/js/apg-shipping.js', DIRECCION_apg_shipping ), [ 'jquery' ], VERSION_apg_shipping, true );
 	}

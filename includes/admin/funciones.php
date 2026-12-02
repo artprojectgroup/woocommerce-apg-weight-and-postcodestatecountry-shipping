@@ -297,7 +297,8 @@ function apg_shipping_gestiona_envios( $envios ) {
         $id = explode( ':', sanitize_text_field( wp_unslash( $_POST[ 'shipping_method' ][ 0 ] ) ) );
     }
 
-    if ( ! isset( $id[ 1 ] ) ) {
+    // Sólo si el método elegido es de este plugin: con WC - APG Free Shipping activo, el suyo no se toca.
+    if ( ! isset( $id[ 1 ] ) || 'apg_shipping' !== $id[ 0 ] ) {
         return $envios;
     }
 
@@ -344,7 +345,8 @@ function apg_shipping_dame_configuracion() {
         return [];
     }
     
-    if ( ! isset( $id[ 1 ] ) ) {
+    // Sólo si el método elegido es de este plugin: con WC - APG Free Shipping activo, el suyo no se toca.
+    if ( ! isset( $id[ 1 ] ) || 'apg_shipping' !== $id[ 0 ] ) {
         return [];
     }
 

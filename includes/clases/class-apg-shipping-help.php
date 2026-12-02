@@ -127,6 +127,7 @@ class APG_Shipping_Help {
 				'title' => __( 'The method', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 				'items' => array(
 					__( 'This method belongs to the shipping zone you are editing, so it only ever applies to the countries, states and postcodes of that zone. You can add it as many times as you need, each copy with its own rates.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+					__( 'Postcodes', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'they are set in the zone, not here. The zone accepts prefixes with an asterisk, such as SW1*, and ranges with three dots, alphanumeric ones included, such as M5A...M5Z, so UK and Canadian postcodes work too.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 					__( 'Method Title', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'the name the customer reads at checkout. APG Shipping by default.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 					__( 'Tax Status', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' )   => __( 'whether the shipping cost is taxed or not. It only shows when taxes are enabled in WooCommerce.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 				),
@@ -150,6 +151,16 @@ class APG_Shipping_Help {
 					__( 'Apply shipping rate per...', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'what the first number of each rule means: the total weight of the cart, which is the usual one, the number of items, or the cart total.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 					__( 'Highest shipping class rate', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'with several shipping classes in the same cart, charges only the dearest one instead of adding them all up. It only shows when your shop has shipping classes.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 					__( 'Overweight/over dimensions', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'what to do with an order that goes over the last rule of the table. Ticked, which is how it comes, it charges the highest rate; unticked, the method does not show at checkout and that order cannot be shipped this way.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+				),
+			),
+
+			'backups'    => array(
+				'title' => __( 'CSV and backups', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+				'items' => array(
+					__( 'At the bottom of the screen, under the settings.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+					__( 'Export rates', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' )    => __( 'downloads the saved rates in a CSV file with four columns: weight, cost, shipping_class and dimensions, written the same way as in the rates box.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+					__( 'Import rates', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' )    => __( 'checks every row of a CSV file. If any is wrong, nothing changes and you are told which rows and why; if all are right, they replace the rates box and are applied when you save the changes. Comma or semicolon separated, with or without a header row.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+					__( 'Settings backups', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'the last five versions of the settings of this method, copied before every save and every plugin update. Restore puts one back and keeps a copy of what there was, so it can be undone.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 				),
 			),
 

@@ -29,6 +29,7 @@ global $apg_shipping;
 <table class="form-table apg-table">
 	<?php $this->generate_settings_html( $this->get_instance_form_fields() ); ?>
 </table>
+<?php apg_shipping_pinta_configuracion( $this->instance_id ); ?>
 <script>
 jQuery(function($){
     function initAjaxSelect($el){

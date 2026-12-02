@@ -1,843 +1,988 @@
-#, fuzzy
+# Copyright (C) 2026 Art Project Group
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WooCommerce - APG Weight and Postcode/State/Country "
-"Shipping\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-29 02:30+0000\n"
-"POT-Revision-Date: Thu Aug 11 2016 14:13:55 GMT+0200 (CEST)\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: WC - APG Weight Shipping 3.15.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woocommerce-apg-weight-and-postcodestatecountry-shipping\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-Basepath: .\n"
-"X-Poedit-SearchPath-0: ../..\n"
-"X-Poedit-KeywordsList: _:1;gettext:1;dgettext:2;ngettext:1,2;dngettext:2,"
-"3;__:1;_e:1;_c:1;_n:1,2;_n_noop:1,2;_nc:1,2;__ngettext:1,2;"
-"__ngettext_noop:1,2;_x:1,2c;_ex:1,2c;_nx:1,2,4c;_nx_noop:1,2,3c;_n_js:1,"
-"2;_nx_js:1,2,3c;esc_attr__:1;esc_html__:1;esc_attr_e:1;esc_html_e:1;"
-"esc_attr_x:1,2c;esc_html_x:1,2c;comments_number_link:2,3;t:1;st:1;trans:"
-"1;transChoice:1,2\n"
-"X-Generator: Loco https://localise.biz/"
+"POT-Creation-Date: 2026-12-01T19:19:01+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: woocommerce-apg-weight-and-postcodestatecountry-shipping\n"
 
-#: includes/admin/funciones-apg.php:85
-msgid ""
-"<h4>ALERT: 2.0 is a major update</h4>It’s important that you make "
-"backups of your <strong>WC - APG Weight Shipping</strong> current "
-"configuration and configure it again after upgrade.<br /><em>Remember, "
-"the current setting is totally incompatible with WooCommerce 2.6 and "
-"you'll lose it</em>."
+#. Plugin Name of the plugin
+#: apg-shipping.php
+msgid "WC - APG Weight Shipping"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: apg-shipping.php
+msgid "https://wordpress.org/plugins/woocommerce-apg-weight-and-postcodestatecountry-shipping/"
 msgstr ""
 
 #. Description of the plugin
-msgid ""
-"Add to WooCommerce the calculation of shipping costs based on the order "
-"weight and postcode, province (state) and country of customer's address. "
-"Lets you add an unlimited shipping rates. Created from <a href=\"https:"
-"//profiles.wordpress.org/andy_p/\" target=\"_blank\">Andy_P</a> <a "
-"href=\"https://wordpress.org/plugins/awd-weightcountry-shipping/\" "
-"target=\"_blank\"><strong>AWD Weight/Country Shipping</strong></a> "
-"plugin and the modification of <a href=\"https://wordpress."
-"org/support/profile/mantish\" target=\"_blank\">Mantish</a> published in "
-"<a href=\"https://gist.github.com/Mantish/5658280\" target=\"_blank\">"
-"GitHub</a>."
-msgstr ""
-
-#: includes/admin/campos.php:76
-#: includes/clases/class-apg-shipping-help.php:149
-msgid "Additional Fee"
-msgstr ""
-
-#: includes/admin/campos.php:79
-msgid ""
-"Additional fee added to the total cost of items.<br />You can use  <code>"
-"min=\"fee\" max=\"fee\"</code> for percentage based fees, e.g. <code>"
-"6%|min=\"20.50\" max=\"100\"</code>."
-msgstr ""
-
-#: includes/admin/campos.php:78
-msgid ""
-"Additional fee excluding tax. Enter an amount, e.g. 2.50, or percentage, "
-"e.g. 6%. Leave blank to disable."
-msgstr ""
-
-#: includes/admin/campos.php:405
-msgid "After title"
-msgstr ""
-
-#: includes/admin/campos.php:358
-msgid "All enabled payments"
-msgstr ""
-
-#: includes/admin/campos.php:301
-msgid "All enabled shipping classes"
-msgstr ""
-
-#: includes/admin/campos.php:385
-msgid "All enabled shipping methods"
-msgstr ""
-
-#: apg-shipping.php:106 apg-shipping.php:222 includes/admin/campos.php:53
-msgid "APG Shipping"
-msgstr ""
-
-#: includes/admin/campos.php:86
-msgid "Apply additional fee per product."
-msgstr ""
-
-#: includes/admin/campos.php:84
-#: includes/clases/class-apg-shipping-help.php:150
-msgid "Apply per product?"
-msgstr ""
-
-#: includes/admin/campos.php:111
-#: includes/clases/class-apg-shipping-help.php:159
-msgid "Apply shipping rate per..."
+#: apg-shipping.php
+msgid "Add to WooCommerce the calculation of shipping costs based on the order weight and postcode, province (state) and country of customer's address. Lets you add an unlimited shipping rates. Created from <a href=\"https://profiles.wordpress.org/andy_p/\" target=\"_blank\">Andy_P</a> <a href=\"https://wordpress.org/plugins/awd-weightcountry-shipping/\" target=\"_blank\"><strong>AWD Weight/Country Shipping</strong></a> plugin and the modification of <a href=\"https://wordpress.org/support/profile/mantish\" target=\"_blank\">Mantish</a> published in <a href=\"https://gist.github.com/Mantish/5658280\" target=\"_blank\">GitHub</a>."
 msgstr ""
 
 #. Author of the plugin
+#: apg-shipping.php
 msgid "Art Project Group"
 msgstr ""
 
-#: includes/admin/campos.php:248 includes/admin/campos.php:265
-msgid "Attribute"
+#. Author URI of the plugin
+#: apg-shipping.php
+msgid "https://artprojectgroup.es/"
 msgstr ""
 
-#. %1$s is the attribute name, %2$s is the shipping method title.
-#: includes/admin/campos.php:250
-msgid "attribute"
+#: apg-shipping.php:123
+#: apg-shipping.php:247
+#: includes/admin/campos.php:44
+msgid "APG Shipping"
 msgstr ""
 
-#: includes/admin/campos.php:268 includes/admin/campos.php:270
-msgid "attributes"
+#: apg-shipping.php:124
+msgid "Lets you calculate shipping cost based on Postcode/State/Country and weight of the cart. Lets you set an unlimited weight bands on per postcode/state/country basis and group the groups that that share same delivery cost/bands."
 msgstr ""
 
-#: includes/admin/campos.php:404
-msgid "Before title"
+#: apg-shipping.php:245
+#: includes/admin/campos.php:41
+#: includes/clases/class-apg-shipping-help.php:131
+msgid "Method Title"
 msgstr ""
 
-#: apg-shipping.php:1328
+#: apg-shipping.php:537
+msgid "Select a class&hellip;"
+msgstr ""
+
+#: apg-shipping.php:1375
 msgid "Calculated totals."
 msgstr ""
 
-#: includes/admin/campos.php:118
-msgid "Cart total"
+#: apg-shipping.php:1376
+#: apg-shipping.php:1416
+msgid "Shipping method:"
 msgstr ""
 
-#: apg-shipping.php:1335 apg-shipping.php:1374
-msgid "Cart total height:"
-msgstr ""
-
-#: apg-shipping.php:1333 apg-shipping.php:1372
-msgid "Cart total length:"
-msgstr ""
-
-#: apg-shipping.php:1332 apg-shipping.php:1371
-msgid "Cart total volume:"
-msgstr ""
-
-#: apg-shipping.php:1331 apg-shipping.php:1370
+#: apg-shipping.php:1378
+#: apg-shipping.php:1417
 msgid "Cart total weight:"
 msgstr ""
 
-#: apg-shipping.php:1334 apg-shipping.php:1373
+#: apg-shipping.php:1379
+#: apg-shipping.php:1418
+msgid "Cart total volume:"
+msgstr ""
+
+#: apg-shipping.php:1380
+#: apg-shipping.php:1419
+msgid "Cart total length:"
+msgstr ""
+
+#: apg-shipping.php:1381
+#: apg-shipping.php:1420
 msgid "Cart total width:"
 msgstr ""
 
-#: includes/admin/campos.php:419
-msgid "Check if you want to show debug information on the cart page."
+#: apg-shipping.php:1382
+#: apg-shipping.php:1421
+msgid "Cart total height:"
 msgstr ""
 
-#. %s is the plural "product categories".
-#. %s is the plural "product tags".
-#. %s is the plural "attributes".
-#. %s is the plural "shipping classes".
-#. %s is the plural "user roles".
-#: includes/admin/campos.php:175 includes/admin/campos.php:217
-#: includes/admin/campos.php:270 includes/admin/campos.php:311
-#: includes/admin/campos.php:335
-#, php-format
-msgid ""
-"Check this field to accept shippings in the %s selected in the previous "
-"field."
+#: apg-shipping.php:1384
+msgid "Processed data."
 msgstr ""
 
-#: includes/cuadro-informacion.php:57 includes/admin/funciones-apg.php:45
-msgid "Contact us by "
+#: apg-shipping.php:1387
+#: apg-shipping.php:1422
+msgid "Processed measures:"
 msgstr ""
 
-#: includes/cuadro-informacion.php:55
-msgid "Contact us:"
+#: apg-shipping.php:1389
+#: apg-shipping.php:1423
+msgid "Processed classes:"
 msgstr ""
 
-#: apg-shipping.php:1350
+#: apg-shipping.php:1391
+#: apg-shipping.php:1424
+msgid "Processed rates:"
+msgstr ""
+
+#: apg-shipping.php:1393
+#: apg-shipping.php:1425
+msgid "Selected rate:"
+msgstr ""
+
+#: apg-shipping.php:1397
 msgid "Copy full debug info"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:187
-msgid "Debug text copied to clipboard."
+#. translators: %1$s: shipping method name with a link to its settings.
+#: apg-shipping.php:1400
+#, php-format
+msgid "If you do not want these data to be displayed, disable the debug option in the settings of the %1$s method."
 msgstr ""
 
-#: includes/admin/campos.php:412
-msgid "Define estimation for delivery time for this shipping method."
+#: apg-shipping.php:1589
+msgid "Invalid format"
 msgstr ""
 
-#: includes/admin/campos.php:420
-msgid "Displays the variables sent to the function dame_tarifa_mas_barata."
+#: apg-shipping.php:1599
+#: apg-shipping.php:1604
+msgid "No data available"
 msgstr ""
 
-#: includes/cuadro-informacion.php:61
-msgid "Documentation and Support:"
-msgstr ""
-
-#: includes/admin/campos.php:45
-msgid "Enable this shipping method"
-msgstr ""
-
-#: includes/admin/campos.php:43
-msgid "Enable/Disable"
-msgstr ""
-
-#: includes/admin/campos.php:410
-#: includes/clases/class-apg-shipping-help.php:189
-msgid "Estimated delivery time"
-msgstr ""
-
-#. %s is the estimated delivery time (e.g., "24-48 hours").
-#. %s: estimated delivery time defined in shipping settings.
-#: apg-shipping.php:1520 includes/admin/funciones.php:105
+#. translators: %s is the estimated delivery time (e.g., "24-48 hours").
+#. translators: %s: estimated delivery time defined in shipping settings.
+#: apg-shipping.php:1611
+#: includes/admin/funciones.php:144
 #, php-format
 msgid "Estimated delivery time: %s"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:189
-msgid "Failed to copy debug text."
+#: apg-shipping.php:1634
+msgid "This plugin requires WooCommerce to be active in order to run!"
 msgstr ""
 
-#: includes/admin/campos.php:71
+#. translators: %1$s is a context-dependent item name (e.g., product category, tag, attribute, role, or shipping class); %2$s is the shipping method title.
+#: includes/admin/campos.php:37
+#, php-format
+msgid "Select the %1$s where %2$s doesn't accept shippings."
+msgstr ""
+
+#: includes/admin/campos.php:43
+msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+#: includes/admin/campos.php:48
+#: includes/clases/class-apg-shipping-help.php:132
+msgid "Tax Status"
+msgstr ""
+
+#: includes/admin/campos.php:53
+msgid "Taxable"
+msgstr ""
+
+#: includes/admin/campos.php:54
+msgid "None"
+msgstr ""
+
+#: includes/admin/campos.php:59
+#: includes/clases/class-apg-shipping-help.php:140
+msgid "Handling Fee"
+msgstr ""
+
+#: includes/admin/campos.php:61
+msgid "Fee excluding tax. Enter an amount, e.g. 2.50. Leave blank to disable."
+msgstr ""
+
+#: includes/admin/campos.php:62
 msgid "Fee added to the total cost of items."
 msgstr ""
 
-#: includes/admin/campos.php:70
-msgid ""
-"Fee excluding tax. Enter an amount, e.g. 2.50. Leave blank to disable."
+#: includes/admin/campos.php:67
+#: includes/clases/class-apg-shipping-help.php:141
+msgid "Additional Fee"
 msgstr ""
 
-#: includes/cuadro-informacion.php:41 includes/admin/funciones-apg.php:43
-#: includes/admin/funciones-apg.php:43 includes/admin/funciones-apg.php:43
+#: includes/admin/campos.php:69
+msgid "Additional fee excluding tax. Enter an amount, e.g. 2.50, or percentage, e.g. 6%. Leave blank to disable."
+msgstr ""
+
+#: includes/admin/campos.php:70
+msgid "Additional fee added to the total cost of items.<br />You can use  <code>min=\"fee\" max=\"fee\"</code> for percentage based fees, e.g. <code>6%|min=\"20.50\" max=\"100\"</code>."
+msgstr ""
+
+#: includes/admin/campos.php:75
+#: includes/clases/class-apg-shipping-help.php:142
+msgid "Apply per product?"
+msgstr ""
+
+#: includes/admin/campos.php:77
+msgid "Apply additional fee per product."
+msgstr ""
+
+#: includes/admin/campos.php:78
+msgid "To apply additional fee for the number of items."
+msgstr ""
+
+#: includes/admin/campos.php:89
+msgid "Remember your shipping class name: "
+msgstr ""
+
+#. translators: %1$s is the weight unit (e.g., kg), %2$s is the dimension unit (e.g., cm).
+#: includes/admin/campos.php:92
+#, php-format
+msgid "Remember your weight unit: %1$s, and dimensions unit: %2$s."
+msgstr ""
+
+#: includes/admin/campos.php:94
+#: includes/clases/class-apg-shipping-help.php:150
+msgid "Shipping Rates"
+msgstr ""
+
+#: includes/admin/campos.php:96
+msgid "Set your weight based rates for postcode/state/country groups (one per line). You may optionally add the maximum dimensions, e.g. \"Max weight|Cost|Shipping class name (optional)|LxWxH (optional)\". Also you can set your dimensions based rates, e.g. \"LxWxH|Cost|Shipping class name (optional)\". New: use \"Min-Max|Cost\" for ranges, or \"Start+Step|Cost+Step\" for repetitive rates with optional maximum as \"Start+Step-Max|Cost+Step\"."
+msgstr ""
+
+#: includes/admin/campos.php:102
+#: includes/clases/class-apg-shipping-help.php:151
+msgid "Apply shipping rate per..."
+msgstr ""
+
+#: includes/admin/campos.php:104
+msgid "Select how to apply the shipping rate: per weight, items or cart total."
+msgstr ""
+
+#: includes/admin/campos.php:107
+msgid "Total weight"
+msgstr ""
+
+#: includes/admin/campos.php:108
+msgid "Total items"
+msgstr ""
+
+#: includes/admin/campos.php:109
+msgid "Cart total"
+msgstr ""
+
+#: includes/admin/campos.php:111
+msgid "Total weight: Apply shipping rate per cart weight (default).<br />Total items: Apply shipping rate per number of items.<br />Cart total: Apply shipping rate per cart total."
+msgstr ""
+
+#: includes/admin/campos.php:115
+#: includes/clases/class-apg-shipping-help.php:152
+msgid "Highest shipping class rate"
+msgstr ""
+
+#: includes/admin/campos.php:117
+msgid "Select if you need just the highest shipping class rate not the sum of shipping classes rates."
+msgstr ""
+
+#: includes/admin/campos.php:122
+#: includes/clases/class-apg-shipping-help.php:153
+msgid "Overweight/over dimensions"
+msgstr ""
+
+#: includes/admin/campos.php:124
+msgid "Return the maximum price."
+msgstr ""
+
+#. translators: %s is the name of the product category.
+#. translators: %s is the name of the product tag.
+#. translators: %s is the name of the attribute.
+#. translators: %s is the name of the shipping class.
+#. translators: %s is the name of the user role.
+#: includes/admin/campos.php:144
+#: includes/admin/campos.php:186
+#: includes/admin/campos.php:239
+#: includes/admin/campos.php:280
+#: includes/admin/campos.php:308
+#, php-format
+msgid "No shipping (%s)"
+msgstr ""
+
+#. translators: %s is the name of the product category.
+#: includes/admin/campos.php:144
+#: includes/admin/campos.php:161
+msgid "Product category"
+msgstr ""
+
+#. translators: %1$s is the name of the product category, %2$s is the shipping method title.
+#: includes/admin/campos.php:146
+msgid "product category"
+msgstr ""
+
+#: includes/admin/campos.php:157
+#: includes/admin/campos.php:199
+#: includes/admin/campos.php:252
+#: includes/admin/campos.php:293
+msgid "Large list. Type to search…"
+msgstr ""
+
+#. translators: %s is the name of the product category.
+#. translators: %s is the name of the product tag.
+#. translators: %s is the name of the attribute.
+#. translators: %s is the name of the shipping class.
+#. translators: %s is the name of the user role.
+#: includes/admin/campos.php:161
+#: includes/admin/campos.php:203
+#: includes/admin/campos.php:256
+#: includes/admin/campos.php:297
+#: includes/admin/campos.php:321
+#, php-format
+msgid "Shipping (%s)?"
+msgstr ""
+
+#. translators: %s is the plural "product categories".
+#. translators: %s is the plural "product tags".
+#. translators: %s is the plural "attributes".
+#. translators: %s is the plural "shipping classes".
+#. translators: %s is the plural "user roles".
+#: includes/admin/campos.php:164
+#: includes/admin/campos.php:206
+#: includes/admin/campos.php:259
+#: includes/admin/campos.php:300
+#: includes/admin/campos.php:324
+#, php-format
+msgid "Ship only to the %s selected in the previous field."
+msgstr ""
+
+#. translators: %s is the plural "product categories".
+#: includes/admin/campos.php:164
+#: includes/admin/campos.php:166
+msgid "product categories"
+msgstr ""
+
+#. translators: %s is the plural "product categories".
+#. translators: %s is the plural "product tags".
+#. translators: %s is the plural "attributes".
+#. translators: %s is the plural "shipping classes".
+#. translators: %s is the plural "user roles".
+#: includes/admin/campos.php:166
+#: includes/admin/campos.php:208
+#: includes/admin/campos.php:261
+#: includes/admin/campos.php:302
+#: includes/admin/campos.php:326
+#, php-format
+msgid "Check this field to accept shippings in the %s selected in the previous field."
+msgstr ""
+
+#. translators: %s is the name of the product tag.
+#: includes/admin/campos.php:186
+#: includes/admin/campos.php:203
+msgid "Product tag"
+msgstr ""
+
+#. translators: %1$s is the product tag name, %2$s is the shipping method title.
+#: includes/admin/campos.php:188
+msgid "product tag"
+msgstr ""
+
+#. translators: %s is the plural "product tags".
+#: includes/admin/campos.php:206
+#: includes/admin/campos.php:208
+msgid "product tags"
+msgstr ""
+
+#. translators: %s is the name of the attribute.
+#: includes/admin/campos.php:239
+#: includes/admin/campos.php:256
+msgid "Attribute"
+msgstr ""
+
+#. translators: %1$s is the attribute name, %2$s is the shipping method title.
+#: includes/admin/campos.php:241
+msgid "attribute"
+msgstr ""
+
+#. translators: %s is the plural "attributes".
+#: includes/admin/campos.php:259
+#: includes/admin/campos.php:261
+msgid "attributes"
+msgstr ""
+
+#. translators: %s is the name of the shipping class.
+#: includes/admin/campos.php:280
+#: includes/admin/campos.php:297
+msgid "Shipping class"
+msgstr ""
+
+#. translators: %1$s is the shipping class name, %2$s is the shipping method title.
+#: includes/admin/campos.php:282
+msgid "shipping class"
+msgstr ""
+
+#: includes/admin/campos.php:292
+msgid "All enabled shipping classes"
+msgstr ""
+
+#. translators: %s is the plural "shipping classes".
+#: includes/admin/campos.php:300
+#: includes/admin/campos.php:302
+msgid "shipping classes"
+msgstr ""
+
+#. translators: %s is the name of the user role.
+#: includes/admin/campos.php:308
+#: includes/admin/campos.php:321
+msgid "User role"
+msgstr ""
+
+#. translators: %1$s is the user role name, %2$s is the shipping method title.
+#: includes/admin/campos.php:310
+msgid "user role"
+msgstr ""
+
+#: includes/admin/campos.php:316
+msgid "Guest"
+msgstr ""
+
+#. translators: %s is the plural "user roles".
+#: includes/admin/campos.php:324
+#: includes/admin/campos.php:326
+msgid "user roles"
+msgstr ""
+
+#. translators: %s is the payment method ID.
+#: includes/admin/campos.php:335
+#, php-format
+msgid "Payment method %s"
+msgstr ""
+
+#: includes/admin/campos.php:339
+#: includes/clases/class-apg-shipping-help.php:180
+msgid "Payment gateway"
+msgstr ""
+
+#. translators: %s is the shipping method title.
+#: includes/admin/campos.php:341
+#, php-format
+msgid "Payment gateway available for %s"
+msgstr ""
+
+#: includes/admin/campos.php:349
+msgid "All enabled payments"
+msgstr ""
+
+#. translators: %s is the shipping method ID.
+#: includes/admin/campos.php:361
+#, php-format
+msgid "Shipping method %s"
+msgstr ""
+
+#: includes/admin/campos.php:365
+#: includes/clases/class-apg-shipping-help.php:181
+msgid "Shipping methods"
+msgstr ""
+
+#. translators: %s is the shipping method title.
+#: includes/admin/campos.php:367
+#, php-format
+msgid "Shipping methods available in the same shipping zone of %s"
+msgstr ""
+
+#: includes/admin/campos.php:375
+msgid "All enabled shipping methods"
+msgstr ""
+
+#: includes/admin/campos.php:376
+msgid "No other shipping methods"
+msgstr ""
+
+#: includes/admin/campos.php:380
+#: includes/clases/class-apg-shipping-help.php:189
+msgid "Icon image"
+msgstr ""
+
+#: includes/admin/campos.php:382
+msgid "Icon image URL. APG recommends a 60x21px image."
+msgstr ""
+
+#: includes/admin/campos.php:387
+#: includes/clases/class-apg-shipping-help.php:190
+msgid "How to show icon image?"
+msgstr ""
+
+#: includes/admin/campos.php:388
+msgid "Select how you want to show the icon image."
+msgstr ""
+
+#: includes/admin/campos.php:392
+msgid "Not show, just title"
+msgstr ""
+
+#: includes/admin/campos.php:393
+msgid "Before title"
+msgstr ""
+
+#: includes/admin/campos.php:394
+msgid "After title"
+msgstr ""
+
+#: includes/admin/campos.php:395
+msgid "No title, just icon"
+msgstr ""
+
+#: includes/admin/campos.php:399
+#: includes/clases/class-apg-shipping-help.php:191
+msgid "Estimated delivery time"
+msgstr ""
+
+#: includes/admin/campos.php:401
+msgid "Define estimation for delivery time for this shipping method."
+msgstr ""
+
+#: includes/admin/campos.php:406
+#: includes/clases/class-apg-shipping-help.php:199
+msgid "Show debug information?"
+msgstr ""
+
+#: includes/admin/campos.php:408
+msgid "Check if you want to show debug information on the cart page."
+msgstr ""
+
+#: includes/admin/campos.php:409
+msgid "Displays the variables sent to the function dame_tarifa_mas_barata."
+msgstr ""
+
+#: includes/admin/configuracion.php:120
+msgid "the migrated settings are not valid."
+msgstr ""
+
+#. translators: %s is a comma-separated list of setting keys.
+#: includes/admin/configuracion.php:126
+#, php-format
+msgid "these settings would be lost: %s."
+msgstr ""
+
+#: includes/admin/configuracion.php:130
+msgid "the number of shipping rates would change."
+msgstr ""
+
+#. translators: %s is the plugin version.
+#: includes/admin/configuracion.php:244
+#, php-format
+msgid "the settings of these shipping methods could not be updated to version %s, so nothing has been changed and they keep the settings they had. Please contact support before editing them."
+msgstr ""
+
+#: includes/admin/configuracion.php:270
+#: includes/admin/configuracion.php:390
+#: includes/admin/configuracion.php:556
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/admin/configuracion.php:433
+msgid "The file is empty."
+msgstr ""
+
+#. translators: %s is a column name.
+#: includes/admin/configuracion.php:465
+#, php-format
+msgid "Unknown column «%s». Use weight, cost, shipping_class and dimensions."
+msgstr ""
+
+#: includes/admin/configuracion.php:484
+msgid "Too many columns."
+msgstr ""
+
+#: includes/admin/configuracion.php:502
+msgid "A weight or some dimensions are required."
+msgstr ""
+
+#. translators: %s is the value found in the file.
+#: includes/admin/configuracion.php:505
+#, php-format
+msgid "Invalid weight «%s». Use a maximum (10), a range (5-10) or a repetitive rate (10+5 or 10+5-20)."
+msgstr ""
+
+#: includes/admin/configuracion.php:507
+msgid "The cost is required."
+msgstr ""
+
+#. translators: %s is the value found in the file.
+#: includes/admin/configuracion.php:510
+#, php-format
+msgid "Invalid cost «%s». A repetitive rate needs a cost with its step, such as 5+2."
+msgstr ""
+
+#. translators: %s is the value found in the file.
+#: includes/admin/configuracion.php:513
+#, php-format
+msgid "Invalid cost «%s»."
+msgstr ""
+
+#. translators: %s is the value found in the file.
+#: includes/admin/configuracion.php:516
+#, php-format
+msgid "Invalid dimensions «%s». Use length x width x height, such as 30x20x10."
+msgstr ""
+
+#. translators: %1$s is the value found in the file, %2$s is a list of valid shipping class slugs.
+#: includes/admin/configuracion.php:519
+#, php-format
+msgid "Unknown shipping class «%1$s». Use one of these slugs: %2$s."
+msgstr ""
+
+#: includes/admin/configuracion.php:536
+msgid "The file has no rates."
+msgstr ""
+
+#: includes/admin/configuracion.php:563
+msgid "The file is too large."
+msgstr ""
+
+#. translators: %1$d is the row number of the file, %2$s is the error.
+#: includes/admin/configuracion.php:575
+#, php-format
+msgid "Row %1$d: %2$s"
+msgstr ""
+
+#. translators: %d is the number of shipping rates loaded.
+#: includes/admin/configuracion.php:586
+#, php-format
+msgid "%d shipping rate loaded. Review it and save the changes to apply it."
+msgid_plural "%d shipping rates loaded. Review them and save the changes to apply them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/configuracion.php:610
+msgid "The settings have been restored. What there was before is kept as a copy, in case you want to go back."
+msgstr ""
+
+#: includes/admin/configuracion.php:612
+msgid "That copy no longer exists."
+msgstr ""
+
+#: includes/admin/configuracion.php:617
+msgid "Shipping rates in CSV"
+msgstr ""
+
+#: includes/admin/configuracion.php:618
+msgid "Export the saved rates to edit them in a spreadsheet, or import a file with the columns weight, cost, shipping_class and dimensions. If any row is wrong nothing changes; if all of them are right, they replace the rates above and are applied when you save the changes."
+msgstr ""
+
+#: includes/admin/configuracion.php:620
+#: includes/clases/class-apg-shipping-help.php:161
+msgid "Export rates"
+msgstr ""
+
+#: includes/admin/configuracion.php:621
+msgid "CSV file"
+msgstr ""
+
+#: includes/admin/configuracion.php:623
+#: includes/clases/class-apg-shipping-help.php:162
+msgid "Import rates"
+msgstr ""
+
+#: includes/admin/configuracion.php:627
+#: includes/clases/class-apg-shipping-help.php:163
+msgid "Settings backups"
+msgstr ""
+
+#: includes/admin/configuracion.php:628
+msgid "A copy of the settings of this method is kept before every save and before every plugin update. Restoring one also keeps a copy of the current settings."
+msgstr ""
+
+#: includes/admin/configuracion.php:633
+msgid "There are no backups yet."
+msgstr ""
+
+#: includes/admin/configuracion.php:639
+msgid "Before saving"
+msgstr ""
+
+#: includes/admin/configuracion.php:640
+msgid "Before a plugin update"
+msgstr ""
+
+#: includes/admin/configuracion.php:641
+msgid "Before restoring a backup"
+msgstr ""
+
+#: includes/admin/configuracion.php:644
+msgid "Date"
+msgstr ""
+
+#: includes/admin/configuracion.php:645
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/configuracion.php:646
+msgid "Rates"
+msgstr ""
+
+#: includes/admin/configuracion.php:657
+msgid "Restore"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:60
+#: includes/cuadro-informacion.php:27
+msgid "Make a donation by "
+msgstr ""
+
+#: includes/admin/funciones-apg.php:62
+#: includes/cuadro-informacion.php:41
 msgid "Follow us on "
+msgstr ""
+
+#: includes/admin/funciones-apg.php:63
+#: includes/cuadro-informacion.php:47
+msgid "More plugins on "
+msgstr ""
+
+#: includes/admin/funciones-apg.php:64
+#: includes/cuadro-informacion.php:57
+msgid "Contact us by "
+msgstr ""
+
+#: includes/admin/funciones-apg.php:82
+msgid "Settings of "
+msgstr ""
+
+#: includes/admin/funciones-apg.php:82
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:83
+msgid "Support of "
+msgstr ""
+
+#: includes/admin/funciones-apg.php:83
+#: includes/cuadro-informacion.php:63
+msgid "Support"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:104
+msgid "<h4>ALERT: 2.0 is a major update</h4>It’s important that you make backups of your <strong>WC - APG Weight Shipping</strong> current configuration and configure it again after upgrade.<br /><em>Remember, the current setting is totally incompatible with WooCommerce 2.6 and you'll lose it</em>."
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: includes/admin/funciones-apg.php:130
+#: includes/cuadro-informacion.php:73
+#, php-format
+msgid "Please, rate %s:"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:132
+msgid "Unknown rating"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:181
+msgid "Choose a CSV file first."
+msgstr ""
+
+#: includes/admin/funciones-apg.php:182
+msgid "Nothing has been changed. Fix these rows and import the file again:"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:183
+msgid "The file could not be read."
+msgstr ""
+
+#: includes/admin/funciones-apg.php:224
+msgid "Debug text copied to clipboard."
+msgstr ""
+
+#: includes/admin/funciones-apg.php:226
+msgid "Failed to copy debug text."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:60
+msgid "More help"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:61
+msgid "Full documentation"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:127
+msgid "The method"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:129
+msgid "This method belongs to the shipping zone you are editing, so it only ever applies to the countries, states and postcodes of that zone. You can add it as many times as you need, each copy with its own rates."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:130
+msgid "Postcodes"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:130
+msgid "they are set in the zone, not here. The zone accepts prefixes with an asterisk, such as SW1*, and ranges with three dots, alphanumeric ones included, such as M5A...M5Z, so UK and Canadian postcodes work too."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:131
+msgid "the name the customer reads at checkout. APG Shipping by default."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:132
+msgid "whether the shipping cost is taxed or not. It only shows when taxes are enabled in WooCommerce."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:137
+msgid "Fees"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:139
+msgid "What is added on top of the rate the table gives. Both boxes are added to the shipping cost, never to the price of the products."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:140
+msgid "a fixed amount added to the cost of the order."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:141
+msgid "another amount on top, which can also be a percentage, as in 6%, and accepts a floor and a ceiling: 6%|min=\"20.50\" max=\"100\"."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:142
+msgid "charges the additional fee once per item in the cart instead of once per order."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:147
+msgid "Shipping rates"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:149
+msgid "The table that decides the price, one rule per line. The plugin reads them from the top down and charges the first one that fits, so write them from the smallest to the largest. Under the box you have your own weight and dimension units, and the names of your shipping classes, so you do not have to go and look them up."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:150
+msgid "the rules. Up to this weight and this price: 1000|6.95. With a maximum size: 1000|6.95|10x10x10. By size alone: 10x10x10|6.95. A range: 500-1000|4.95. And a repeating rate, so you do not write a hundred lines: 500+100|2.00+0.25 means 2.00 up to 500, and 0.25 more for every 100 after that, with 500+100-50|2.00+0.25 stopping at 50."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:151
+msgid "what the first number of each rule means: the total weight of the cart, which is the usual one, the number of items, or the cart total."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:152
+msgid "with several shipping classes in the same cart, charges only the dearest one instead of adding them all up. It only shows when your shop has shipping classes."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:153
+msgid "what to do with an order that goes over the last rule of the table. Ticked, which is how it comes, it charges the highest rate; unticked, the method does not show at checkout and that order cannot be shipped this way."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:158
+msgid "CSV and backups"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:160
+msgid "At the bottom of the screen, under the settings."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:161
+msgid "downloads the saved rates in a CSV file with four columns: weight, cost, shipping_class and dimensions, written the same way as in the rates box."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:162
+msgid "checks every row of a CSV file. If any is wrong, nothing changes and you are told which rows and why; if all are right, they replace the rates box and are applied when you save the changes. Comma or semicolon separated, with or without a header row."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:163
+msgid "the last five versions of the settings of this method, copied before every save and every plugin update. Restore puts one back and keeps a copy of what there was, so it can be undone."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:168
+msgid "Exclusions"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:170
+msgid "What this method refuses to carry. There are five pairs of settings, one for product categories, tags, attributes, shipping classes and user roles, and the two in each pair work together."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:171
+msgid "No shipping (...)"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:171
+msgid "the list of categories, tags, attributes, shipping classes or roles this method does not accept. Leave a list empty and nothing is excluded by it. With more than five hundred entries the list turns into a search box, so you type instead of scrolling."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:172
+msgid "Shipping (...)?"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:172
+msgid "turns the list around: ticked, the method carries only what is on the list and refuses everything else."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:177
+msgid "At checkout"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:179
+msgid "Which payment methods and which other shipping methods can be used together with this one."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:180
+msgid "the payment methods the customer is offered when choosing this shipping method. Useful for leaving cash on delivery out of a shipping method that does not take it."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:181
+msgid "the other shipping methods of the same zone that are shown alongside this one. Unselect one and it disappears from checkout whenever this method is available."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:186
+msgid "How it looks"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:188
+msgid "What the customer sees next to the price at checkout."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:189
+msgid "the address of an image to show with the method, typically the carrier logo. 60x21 pixels works well."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:190
+msgid "where the icon goes: before the title, after it, or on its own with no title at all."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:191
+msgid "a free text shown under the method, such as 24 to 48 hours. Leave it empty and nothing is shown."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:196
+msgid "Troubleshooting"
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:198
+msgid "For when the price that comes out is not the one you expected."
+msgstr ""
+
+#: includes/clases/class-apg-shipping-help.php:199
+msgid "prints on the cart page the weight, the dimensions and the rule the plugin used to reach that price, so you can see which line of the table matched. Remember to untick it before your customers see it."
+msgstr ""
+
+#: includes/cuadro-informacion.php:25
+msgid "If you enjoy this plugin and find it helpful, please make a donation:"
 msgstr ""
 
 #: includes/cuadro-informacion.php:39
 msgid "Follow us:"
 msgstr ""
 
-#: includes/admin/campos.php:325
-msgid "Guest"
-msgstr ""
-
-#: includes/admin/campos.php:68
-#: includes/clases/class-apg-shipping-help.php:148
-msgid "Handling Fee"
-msgstr ""
-
-#: includes/admin/campos.php:124
-#: includes/clases/class-apg-shipping-help.php:160
-msgid "Highest shipping class rate"
-msgstr ""
-
-#: includes/admin/campos.php:398
-#: includes/clases/class-apg-shipping-help.php:188
-msgid "How to show icon image?"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://artprojectgroup.es/"
-msgstr ""
-
-#. URI of the plugin
-msgid ""
-"https://wordpress.org/plugins/woocommerce-apg-weight-and-"
-"postcodestatecountry-shipping/"
-msgstr ""
-
-#: includes/admin/campos.php:391
-#: includes/clases/class-apg-shipping-help.php:187
-msgid "Icon image"
-msgstr ""
-
-#: includes/admin/campos.php:393
-msgid "Icon image URL. APG recommends a 60x21px image."
-msgstr ""
-
-#. %1$s: shipping method name with a link to its settings.
-#: apg-shipping.php:1353
-#, php-format
-msgid ""
-"If you do not want these data to be displayed, disable the debug option "
-"in the settings of the %1$s method."
-msgstr ""
-
-#: includes/cuadro-informacion.php:25
-msgid ""
-"If you enjoy this plugin and find it helpful, please make a donation:"
-msgstr ""
-
-#: apg-shipping.php:1507
-msgid "Invalid format"
-msgstr ""
-
-#: includes/admin/campos.php:166 includes/admin/campos.php:208
-#: includes/admin/campos.php:261 includes/admin/campos.php:302
-msgid "Large list. Type to search…"
-msgstr ""
-
-#: apg-shipping.php:107
-msgid ""
-"Lets you calculate shipping cost based on Postcode/State/Country and "
-"weight of the cart. Lets you set an unlimited weight bands on per "
-"postcode/state/country basis and group the groups that that share same "
-"delivery cost/bands."
-msgstr ""
-
-#: includes/formulario.php:72
-msgid "Loading more results…"
-msgstr ""
-
-#: includes/cuadro-informacion.php:27 includes/admin/funciones-apg.php:41
-msgid "Make a donation by "
-msgstr ""
-
-#: apg-shipping.php:220 includes/admin/campos.php:50
-#: includes/clases/class-apg-shipping-help.php:139
-msgid "Method Title"
-msgstr ""
-
-#: includes/cuadro-informacion.php:47 includes/admin/funciones-apg.php:44
-msgid "More plugins on "
-msgstr ""
-
 #: includes/cuadro-informacion.php:45
 msgid "More plugins:"
 msgstr ""
 
-#: apg-shipping.php:1513
-msgid "No data available"
+#: includes/cuadro-informacion.php:55
+msgid "Contact us:"
 msgstr ""
 
-#: includes/admin/campos.php:386
-msgid "No other shipping methods"
+#: includes/cuadro-informacion.php:61
+msgid "Documentation and Support:"
 msgstr ""
 
-#: includes/formulario.php:70
-msgid "No results found."
-msgstr ""
-
-#. %s is the name of the product category.
-#. %s is the name of the product tag.
-#. %s is the name of the attribute.
-#. %s is the name of the shipping class.
-#. %s is the name of the user role.
-#: includes/admin/campos.php:153 includes/admin/campos.php:195
-#: includes/admin/campos.php:248 includes/admin/campos.php:289
-#: includes/admin/campos.php:317
-#, php-format
-msgid "No shipping (%s)"
-msgstr ""
-
-#: includes/admin/campos.php:406
-msgid "No title, just icon"
-msgstr ""
-
-#: includes/admin/campos.php:63
-msgid "None"
-msgstr ""
-
-#: includes/admin/campos.php:403
-msgid "Not show, just title"
-msgstr ""
-
-#: includes/admin/campos.php:131
-#: includes/clases/class-apg-shipping-help.php:161
-msgid "Overweight/over dimensions"
-msgstr ""
-
-#: includes/admin/campos.php:348
-#: includes/clases/class-apg-shipping-help.php:178
-msgid "Payment gateway"
-msgstr ""
-
-#. %s is the shipping method title.
-#: includes/admin/campos.php:350
-#, php-format
-msgid "Payment gateway available for %s"
-msgstr ""
-
-#. %s is the payment method ID.
-#: includes/admin/campos.php:344
-#, php-format
-msgid "Payment method %s"
-msgstr ""
-
-#. %d is the number of characters required.
-#: includes/formulario.php:66
-msgid "Please enter %d or more characters."
-msgstr ""
-
-#. %s is the plugin name.
-#: includes/cuadro-informacion.php:73 includes/admin/funciones-apg.php:112
-#: includes/admin/funciones-apg.php:118
-#: includes/admin/funciones-apg.php:134
-#, php-format
-msgid "Please, rate %s:"
-msgstr ""
-
-#: apg-shipping.php:1342 apg-shipping.php:1376
-msgid "Processed classes:"
-msgstr ""
-
-#: apg-shipping.php:1337
-msgid "Processed data."
-msgstr ""
-
-#: apg-shipping.php:1340 apg-shipping.php:1375
-msgid "Processed measures:"
-msgstr ""
-
-#: apg-shipping.php:1344 apg-shipping.php:1377
-msgid "Processed rates:"
-msgstr ""
-
-#: includes/admin/campos.php:173 includes/admin/campos.php:175
-msgid "product categories"
-msgstr ""
-
-#: includes/admin/campos.php:153 includes/admin/campos.php:170
-msgid "Product category"
-msgstr ""
-
-#. %1$s is the name of the product category, %2$s is the shipping method title.
-#: includes/admin/campos.php:155
-msgid "product category"
-msgstr ""
-
-#: includes/admin/campos.php:195 includes/admin/campos.php:212
-msgid "Product tag"
-msgstr ""
-
-#. %1$s is the product tag name, %2$s is the shipping method title.
-#: includes/admin/campos.php:197
-msgid "product tag"
-msgstr ""
-
-#: includes/admin/campos.php:215 includes/admin/campos.php:217
-msgid "product tags"
-msgstr ""
-
-#: includes/admin/campos.php:98
-msgid "Remember your shipping class name: "
-msgstr ""
-
-#. %1$s is the weight unit (e.g., kg), %2$s is the dimension unit (e.g., cm).
-#: includes/admin/campos.php:101
-#, php-format
-msgid "Remember your weight unit: %1$s, and dimensions unit: %2$s."
-msgstr ""
-
-#: includes/admin/campos.php:133
-msgid "Return the maximum price."
-msgstr ""
-
-#: includes/formulario.php:71
-msgid "Searching…"
-msgstr ""
-
-#: includes/formulario.php:61
+#: includes/formulario.php:62
 msgid "Search…"
 msgstr ""
 
-#: apg-shipping.php:474
-msgid "Select a class&hellip;"
-msgstr ""
-
-#: includes/admin/campos.php:113
-msgid ""
-"Select how to apply the shipping rate: per weight, items or cart total."
-msgstr ""
-
-#: includes/admin/campos.php:399
-msgid "Select how you want to show the icon image."
-msgstr ""
-
-#: includes/admin/campos.php:126
-msgid ""
-"Select if you need just the highest shipping class rate not the sum of "
-"shipping classes rates."
-msgstr ""
-
-#. %1$s is a context-dependent item name (e.g., product category, tag, attribute, role, or shipping class); %2$s is the shipping method title.
-#: includes/admin/campos.php:37
+#. translators: %d is the number of characters required.
+#: includes/formulario.php:67
 #, php-format
-msgid "Select the %1$s where %2$s doesn't accept shippings."
+msgid "Please enter %d or more characters."
 msgstr ""
 
-#: apg-shipping.php:1346 apg-shipping.php:1378
-msgid "Selected rate:"
+#: includes/formulario.php:71
+msgid "No results found."
 msgstr ""
 
-#: includes/admin/campos.php:105
-msgid ""
-"Set your weight based rates for postcode/state/country groups (one per "
-"line). You may optionally add the maximum dimensions, e.g. \"Max "
-"weight|Cost|Shipping class name (optional)|LxWxH (optional)\". Also you "
-"can set your dimensions based rates, e.g. \"LxWxH|Cost|Shipping class "
-"name (optional)\". New: use \"Min-Max|Cost\" for ranges, or "
-"\"Start+Step|Cost+Step\" for repetitive rates with optional maximum as "
-"\"Start+Step-Max|Cost+Step\"."
-msgstr ""
-
-#: includes/admin/funciones-apg.php:63
-msgid "Settings"
-msgstr ""
-
-#: includes/admin/funciones-apg.php:63
-msgid "Settings of "
-msgstr ""
-
-#. %s is the plural "product categories".
-#. %s is the plural "product tags".
-#. %s is the plural "attributes".
-#. %s is the plural "shipping classes".
-#. %s is the plural "user roles".
-#: includes/admin/campos.php:173 includes/admin/campos.php:215
-#: includes/admin/campos.php:268 includes/admin/campos.php:309
-#: includes/admin/campos.php:333
-#, php-format
-msgid "Ship only to the %s selected in the previous field."
-msgstr ""
-
-#. %s is the name of the product category.
-#. %s is the name of the product tag.
-#. %s is the name of the attribute.
-#. %s is the name of the shipping class.
-#. %s is the name of the user role.
-#: includes/admin/campos.php:170 includes/admin/campos.php:212
-#: includes/admin/campos.php:265 includes/admin/campos.php:306
-#: includes/admin/campos.php:330
-#, php-format
-msgid "Shipping (%s)?"
-msgstr ""
-
-#: includes/admin/campos.php:289 includes/admin/campos.php:306
-msgid "Shipping class"
-msgstr ""
-
-#. %1$s is the shipping class name, %2$s is the shipping method title.
-#: includes/admin/campos.php:291
-msgid "shipping class"
-msgstr ""
-
-#: includes/admin/campos.php:309 includes/admin/campos.php:311
-msgid "shipping classes"
-msgstr ""
-
-#. %s is the shipping method ID.
-#: includes/admin/campos.php:370
-#, php-format
-msgid "Shipping method %s"
-msgstr ""
-
-#: apg-shipping.php:1329 apg-shipping.php:1369
-msgid "Shipping method:"
-msgstr ""
-
-#: includes/admin/campos.php:375
-#: includes/clases/class-apg-shipping-help.php:179
-msgid "Shipping methods"
-msgstr ""
-
-#. %s is the shipping method title.
-#: includes/admin/campos.php:377
-#, php-format
-msgid "Shipping methods available in the same shipping zone of %s"
-msgstr ""
-
-#: includes/admin/campos.php:103
-#: includes/clases/class-apg-shipping-help.php:158
-msgid "Shipping Rates"
-msgstr ""
-
-#: includes/admin/campos.php:417
-#: includes/clases/class-apg-shipping-help.php:197
-msgid "Show debug information?"
-msgstr ""
-
-#: includes/cuadro-informacion.php:63 includes/admin/funciones-apg.php:64
-msgid "Support"
-msgstr ""
-
-#: includes/admin/funciones-apg.php:64
-msgid "Support of "
-msgstr ""
-
-#: includes/admin/campos.php:57
-#: includes/clases/class-apg-shipping-help.php:140
-msgid "Tax Status"
-msgstr ""
-
-#: includes/admin/campos.php:62
-msgid "Taxable"
+#: includes/formulario.php:72
+msgid "Searching…"
 msgstr ""
 
 #: includes/formulario.php:73
+msgid "Loading more results…"
+msgstr ""
+
+#: includes/formulario.php:74
 msgid "The results could not be loaded."
-msgstr ""
-
-#: includes/admin/campos.php:52
-msgid "This controls the title which the user sees during checkout."
-msgstr ""
-
-#: apg-shipping.php:1542
-msgid "This plugin requires WooCommerce to be active in order to run!"
-msgstr ""
-
-#: includes/admin/campos.php:87
-msgid "To apply additional fee for the number of items."
-msgstr ""
-
-#: includes/admin/campos.php:117
-msgid "Total items"
-msgstr ""
-
-#: includes/admin/campos.php:116
-msgid "Total weight"
-msgstr ""
-
-#: includes/admin/campos.php:120
-msgid ""
-"Total weight: Apply shipping rate per cart weight (default).<br />Total "
-"items: Apply shipping rate per number of items.<br />Cart total: Apply "
-"shipping rate per cart total."
-msgstr ""
-
-#: includes/admin/funciones-apg.php:112
-#: includes/admin/funciones-apg.php:118
-msgid "Unknown rating"
-msgstr ""
-
-#: includes/admin/campos.php:317 includes/admin/campos.php:330
-msgid "User role"
-msgstr ""
-
-#. %1$s is the user role name, %2$s is the shipping method title.
-#: includes/admin/campos.php:319
-msgid "user role"
-msgstr ""
-
-#: includes/admin/campos.php:333 includes/admin/campos.php:335
-msgid "user roles"
-msgstr ""
-
-#. Name of the plugin
-msgid "WC - APG Weight Shipping"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:70
-msgid "More help"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:71
-msgid "Full documentation"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:136
-msgid "The method"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:138
-msgid ""
-"This method belongs to the shipping zone you are editing, so it only ever "
-"applies to the countries, states and postcodes of that zone. You can add it "
-"as many times as you need, each copy with its own rates."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:139
-msgid "the name the customer reads at checkout. APG Shipping by default."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:140
-msgid ""
-"whether the shipping cost is taxed or not. It only shows when taxes are "
-"enabled in WooCommerce."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:145
-msgid "Fees"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:147
-msgid ""
-"What is added on top of the rate the table gives. Both boxes are added to "
-"the shipping cost, never to the price of the products."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:148
-msgid "a fixed amount added to the cost of the order."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:149
-msgid ""
-"another amount on top, which can also be a percentage, as in 6%, and accepts "
-"a floor and a ceiling: 6%|min=\"20.50\" max=\"100\"."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:150
-msgid ""
-"charges the additional fee once per item in the cart instead of once per "
-"order."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:155
-msgid "Shipping rates"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:157
-msgid ""
-"The table that decides the price, one rule per line. The plugin reads them "
-"from the top down and charges the first one that fits, so write them from "
-"the smallest to the largest. Under the box you have your own weight and "
-"dimension units, and the names of your shipping classes, so you do not have "
-"to go and look them up."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:158
-msgid ""
-"the rules. Up to this weight and this price: 1000|6.95. With a maximum size: "
-"1000|6.95|10x10x10. By size alone: 10x10x10|6.95. A range: 500-1000|4.95. "
-"And a repeating rate, so you do not write a hundred lines: 500+100|2.00+0.25 "
-"means 2.00 up to 500, and 0.25 more for every 100 after that, with "
-"500+100-50|2.00+0.25 stopping at 50."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:159
-msgid ""
-"what the first number of each rule means: the total weight of the cart, "
-"which is the usual one, the number of items, or the cart total."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:160
-msgid ""
-"with several shipping classes in the same cart, charges only the dearest one "
-"instead of adding them all up. It only shows when your shop has shipping "
-"classes."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:161
-msgid ""
-"what to do with an order that goes over the last rule of the table. Ticked, "
-"which is how it comes, it charges the highest rate; unticked, the method "
-"does not show at checkout and that order cannot be shipped this way."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:166
-msgid "Exclusions"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:168
-msgid ""
-"What this method refuses to carry. There are five pairs of settings, one for "
-"product categories, tags, attributes, shipping classes and user roles, and "
-"the two in each pair work together."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:169
-msgid "No shipping (...)"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:169
-msgid ""
-"the list of categories, tags, attributes, shipping classes or roles this "
-"method does not accept. Leave a list empty and nothing is excluded by it. "
-"With more than five hundred entries the list turns into a search box, so you "
-"type instead of scrolling."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:170
-msgid "Shipping (...)?"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:170
-msgid ""
-"turns the list around: ticked, the method carries only what is on the list "
-"and refuses everything else."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:175
-msgid "At checkout"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:177
-msgid ""
-"Which payment methods and which other shipping methods can be used together "
-"with this one."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:178
-msgid ""
-"the payment methods the customer is offered when choosing this shipping "
-"method. Useful for leaving cash on delivery out of a shipping method that "
-"does not take it."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:179
-msgid ""
-"the other shipping methods of the same zone that are shown alongside this "
-"one. Unselect one and it disappears from checkout whenever this method is "
-"available."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:184
-msgid "How it looks"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:186
-msgid "What the customer sees next to the price at checkout."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:187
-msgid ""
-"the address of an image to show with the method, typically the carrier logo. "
-"60x21 pixels works well."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:188
-msgid ""
-"where the icon goes: before the title, after it, or on its own with no title "
-"at all."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:189
-msgid ""
-"a free text shown under the method, such as 24 to 48 hours. Leave it empty "
-"and nothing is shown."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:194
-msgid "Troubleshooting"
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:196
-msgid "For when the price that comes out is not the one you expected."
-msgstr ""
-
-#: includes/clases/class-apg-shipping-help.php:197
-msgid ""
-"prints on the cart page the weight, the dimensions and the rule the plugin "
-"used to reach that price, so you can see which line of the table matched. "
-"Remember to untick it before your customers see it."
 msgstr ""

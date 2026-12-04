@@ -11,7 +11,7 @@ Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
 
-Stable tag: 3.15.0
+Stable tag: 3.15.1
 WC requires at least: 5.6
 
 WC tested up to: 11.3.1
@@ -131,6 +131,10 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 *En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.*
 
 ## Changelog
+
+### 3.15.1
+- Seguridad: la depuración en la consola del navegador sólo la ven los gestores de la tienda, nunca los clientes ni los visitantes.
+- Cada cliente ve el precio de envío de su propio carrito; la etiqueta con el precio ya no se guarda en caché para todos.
 
 ### 3.15.0
 - Exportación e importación de las tarifas de cada método en CSV: se comprueban todas las filas y, si alguna está mal, no cambia nada y el informe dice cuáles y por qué.

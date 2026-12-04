@@ -54,9 +54,47 @@ function apg_shipping_dame_pasarelas_activas() {
 }
 
 /**
+ * Devuelve el ancho y el alto del icono de un método de envío.
+ *
+ * Medir el icono obliga a descargarlo, así que el resultado se guarda por URL: una semana si se
+ * pudo medir y una hora si no, para reintentarlo pronto. No depende del carrito, a diferencia
+ * de la etiqueta, que lleva el precio y no se puede compartir entre clientes.
+ *
+ * @param string $icon_url URL del icono.
+ * @return array{0: int, 1: int} Ancho y alto; 0 si no se conocen.
+ */
+if ( ! function_exists( 'apg_shipping_medidas_icono' ) ) {
+function apg_shipping_medidas_icono( $icon_url ) {
+    $cache_key = 'apg_shipping_medidas_icono_' . md5( $icon_url );
+    $medidas   = get_transient( $cache_key );
+    if ( is_array( $medidas ) && 2 === count( $medidas ) ) {
+        return array_map( 'intval', $medidas );
+    }
+
+    $ancho = 0;
+    $alto  = 0;
+    require_once ABSPATH . 'wp-admin/includes/file.php'; // Asegura que download_url() existe.
+    $icon_temp = download_url( $icon_url );
+    if ( ! is_wp_error( $icon_temp ) ) {
+        $size = wp_getimagesize( $icon_temp );
+        if ( is_array( $size ) ) {
+            $ancho = (int) $size[ 0 ];
+            $alto  = (int) $size[ 1 ];
+        }
+        wp_delete_file( $icon_temp );
+    }
+
+    set_transient( $cache_key, [ $ancho, $alto ], ( $ancho && $alto ) ? WEEK_IN_SECONDS : HOUR_IN_SECONDS );
+
+    return [ $ancho, $alto ];
+}
+}
+
+/**
  * Genera la etiqueta personalizada para el método de envío, incluyendo icono, precio y tiempo de entrega.
  *
- * Utiliza la configuración del método (icono, posición, entrega) y cachea la etiqueta generada por instancia.
+ * Utiliza la configuración del método (icono, posición, entrega). La etiqueta lleva el precio de ese carrito,
+ * así que se construye cada vez; sólo se guardan en caché las medidas del icono, que exigen descargarlo.
  *
  * @param string        $etiqueta Etiqueta original del método de envío.
  * @param WC_Shipping_Rate $metodo Objeto del método de envío.
@@ -71,13 +109,6 @@ function apg_shipping_icono( $etiqueta, $metodo ) {
 
     // Variables.
     $instance_id = $metodo->instance_id;
-    $cache_key   = "apg_shipping_icono_{$instance_id}";
-
-    // Intenta obtener desde caché.
-    $etiqueta_cacheada = get_transient( $cache_key );
-    if ( false !== $etiqueta_cacheada ) {
-        return $etiqueta_cacheada;
-    }
 
     // Obtiene configuración del método de envío.
     $opcion_bruta          = get_option( "woocommerce_apg_shipping_{$instance_id}_settings" );
@@ -104,19 +135,7 @@ function apg_shipping_icono( $etiqueta, $metodo ) {
     // Construye el icono si aplica.
     $imagen = '';
     if ( ! empty( $icon_url ) && filter_var( $icon_url, FILTER_VALIDATE_URL ) && $mostrar_icono !== 'no' ) {
-        $ancho = $alto = null;
-
-        // Procesa imagen y obtiene su tamaño.
-        require_once ABSPATH . 'wp-admin/includes/file.php'; // Asegura que download_url() existe.
-        $icon_temp  = download_url( $icon_url );
-        
-        if ( ! is_wp_error( $icon_temp ) ) {
-            $size = wp_getimagesize( $icon_temp );
-            if ( is_array( $size ) ) {
-                list( $ancho, $alto ) = $size;
-            }
-            wp_delete_file( $icon_temp );
-        }
+        list( $ancho, $alto ) = apg_shipping_medidas_icono( $icon_url );
 
         // Construye la etiqueta <img>.
         // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- Static plugin image
@@ -146,9 +165,6 @@ function apg_shipping_icono( $etiqueta, $metodo ) {
     }
 
     $nueva_etiqueta	= apply_filters( 'apg_shipping_final_label', $nueva_etiqueta, $titulo, $precio, $imagen, $texto_entrega, $metodo );
-	
-    // Guarda en caché la etiqueta final.
-    set_transient( $cache_key, $nueva_etiqueta, HOUR_IN_SECONDS );
 
     return $nueva_etiqueta;
 }
@@ -180,9 +196,9 @@ function apg_shipping_filtra_medios_de_pago( $medios ) {
     $apg_shipping_settings  = apg_shipping_dame_configuracion();
 
     if ( ! empty( $apg_shipping_settings[ 'pago' ] ) && 'todos' !== $apg_shipping_settings[ 'pago' ][ 0 ] ) {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Sólo lee la forma de pago que el cliente está eligiendo para decidir cuáles se ofrecen; el valor se compara con los ajustes del método y no se guarda.
         if ( isset( $_POST[ 'payment_method' ] ) && empty( $medios ) ) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Sólo lee la forma de pago que el cliente está eligiendo para decidir cuáles se ofrecen; el valor se compara con los ajustes del método y no se guarda.
             $medios = [ sanitize_text_field( wp_unslash( $_POST[ 'payment_method' ] ) ) ];
         }
         foreach ( $medios as $nombre => $medio ) {
@@ -269,7 +285,7 @@ function apg_shipping_condicional_toma_de_datos() {
     }
 
     // Ejecutar también en el backend SOLO cuando estás en configuración de envío
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Sólo decide si se cargan los datos en la pantalla de ajustes del envío; no cambia nada ni da acceso a nada.
     if ( is_admin() && isset( $_GET[ 'page' ], $_GET[ 'tab' ], $_GET[ 'instance_id' ] ) && 'wc-settings' === sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) ) && 'shipping' === sanitize_text_field( wp_unslash( $_GET[ 'tab' ] ) ) && absint( $_GET[ 'instance_id' ] ) ) {
         apg_shipping_toma_de_datos();
     }
@@ -291,9 +307,9 @@ function apg_shipping_gestiona_envios( $envios ) {
             $id = explode( ':', $chosen[ 0 ] );
         }
     }
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Sólo lee el método de envío que el cliente está eligiendo para saber qué ajustes aplicar; se compara con los métodos de este plugin y no se guarda.
     if ( empty( $id ) && isset( $_POST[ 'shipping_method' ][ 0 ] ) ) {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Sólo lee el método de envío que el cliente está eligiendo para saber qué ajustes aplicar; se compara con los métodos de este plugin y no se guarda.
         $id = explode( ':', sanitize_text_field( wp_unslash( $_POST[ 'shipping_method' ][ 0 ] ) ) );
     }
 
@@ -337,9 +353,9 @@ function apg_shipping_dame_configuracion() {
         if ( ! empty( $chosen_shipping_methods ) && isset( $chosen_shipping_methods[ 0 ] ) ) {
             $id = explode( ":", $chosen_shipping_methods[ 0 ] );
         }
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Sólo lee el método de envío que el cliente está eligiendo para saber qué ajustes aplicar; se compara con los métodos de este plugin y no se guarda.
     } elseif ( isset( $_POST[ 'shipping_method' ] ) && isset( $_POST[ 'shipping_method' ][ 0 ] ) ) {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Sólo lee el método de envío que el cliente está eligiendo para saber qué ajustes aplicar; se compara con los métodos de este plugin y no se guarda.
         $id = explode( ":", sanitize_text_field( wp_unslash( $_POST[ 'shipping_method' ][ 0 ] ) ?? '' ) );
     } else {
         return [];
@@ -358,7 +374,10 @@ function apg_shipping_dame_configuracion() {
 }
 
 /**
- * Elimina la caché del icono del método de envío cuando se actualizan los ajustes.
+ * Elimina la etiqueta que guardaban en caché las versiones anteriores a la 3.15.1 cuando se actualizan los ajustes.
+ *
+ * Hoy la etiqueta ya no se guarda (lleva el precio de cada carrito) y las medidas del icono se guardan por URL,
+ * así que un icono nuevo no necesita borrar nada. Se mantiene para no dejar restos de la caché antigua.
  *
  * @param string $option    Nombre de la opción actualizada.
  * @param mixed  $old_value Valor antiguo.

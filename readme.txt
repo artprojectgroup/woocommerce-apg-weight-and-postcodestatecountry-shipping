@@ -5,7 +5,7 @@ Tags: WooCommerce, Shipping, Weight, Dimensions
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.15.0
+Stable tag: 3.15.1
 WC requires at least: 5.6
 WC tested up to: 11.3.1
 License: GPLv3 or later
@@ -114,6 +114,10 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 2. Screenshot of WC - APG Weight Shipping. APG Shipping Tab.
 
 == Changelog ==
+= 3.15.1 =
+* Security: the browser-console debug information is shown only to shop managers, never to customers or visitors.
+* Each customer sees the shipping price of their own cart; the label with the price is no longer cached for everybody.
+
 = 3.15.0 =
 * Export and import the shipping rates of each method in CSV: every row is checked and, if any is wrong, nothing changes and the report says which ones and why.
 * Backups of the settings of each method before every save and every plugin update, with a button to restore them.
@@ -602,6 +606,8 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Initial version.
 
 == Upgrade Notice ==
+= 3.15.1 =
+* Security update: the debug information no longer reaches customers, and each customer sees the shipping price of their own cart.
 = 3.15.0 =
 * Decimal ranges such as 0.5-2 are now read correctly, which can change the shipping cost: review those rates. A decimal comma (1,5), never supported, is now read as 1.5.
 * Attribute exclusions now check each variation and work with WPML and Polylang translations.

@@ -71,7 +71,7 @@ class APG_Shipping_Help {
 	 * @return bool
 	 */
 	private static function es_pantalla_del_metodo() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- La pestaña y la instancia de la dirección sólo deciden si se muestra la ayuda; no cambian nada ni dan acceso a nada.
 		$pestana     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		$instancia   = isset( $_GET['instance_id'] ) ? absint( wp_unslash( $_GET['instance_id'] ) ) : 0;
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
@@ -196,7 +196,7 @@ class APG_Shipping_Help {
 				'title' => __( 'Troubleshooting', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 				'items' => array(
 					__( 'For when the price that comes out is not the one you expected.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
-					__( 'Show debug information?', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'prints on the cart page the weight, the dimensions and the rule the plugin used to reach that price, so you can see which line of the table matched. Remember to untick it before your customers see it.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+					__( 'Show debug information?', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ) => __( 'prints on the cart page the weight, the dimensions and the rule the plugin used to reach that price, so you can see which line of the table matched. Only administrators see it on the page, and shop managers in the browser console; customers and visitors never see it. Untick it when you are done.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 				),
 			),
 		);

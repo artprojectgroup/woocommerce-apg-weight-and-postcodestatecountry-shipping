@@ -406,7 +406,7 @@ $apg_campos[ 'debug' ] = [
 	'title'			=> __( 'Show debug information?', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 	'type'			=> 'checkbox',
 	'label'			=> __( 'Check if you want to show debug information on the cart page.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
-	'desc_tip'		=> __( 'Displays the variables sent to the function dame_tarifa_mas_barata.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
+	'desc_tip'		=> __( 'Displays the variables sent to the function dame_tarifa_mas_barata. Administrators see them on the cart page and shop managers in the browser console. Customers and visitors never see them.', 'woocommerce-apg-weight-and-postcodestatecountry-shipping' ),
 	'default'		=> 'no',
 ];
 

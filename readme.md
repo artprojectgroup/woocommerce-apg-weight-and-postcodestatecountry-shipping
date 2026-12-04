@@ -218,7 +218,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 3.6
+### 3.6.0
 
 - Añadido filtro `apg_shipping_final_label`.
 - Añadidos los phpDocs en el código.
@@ -232,7 +232,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 3.5
+### 3.5.0
 
 - Corregida la gestión de las tarifas con la opción "Mostrar el precio máximo" activada.
 - Corregida la visualización de la opción de depuración en el entorno clásico (sin bloques).
@@ -246,7 +246,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 3.4
+### 3.4.0
 
 - Corregida la gestión de las tarifas con pesos decimales.
 - Limitada la visualización de la opción de depuración a usuarios administradores.
@@ -256,7 +256,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 3.3
+### 3.3.0
 
 - Añadida opción para crear tarifas con peso mínimo distinto de cero.
 - Añadida opción para crear tarifas repetitivas con un número máximo de tarifas.
@@ -276,12 +276,12 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Corrección en el cálculo de tarifas.
 
-### 3.2
+### 3.2.0
 
 - Reprogramación del código encargado de gestionar las tarifas y realizar el cálculo del total del gasto de envío.
 - Añadida opción de copiado del texto de depuración al portapapeles.
 
-### 3.1
+### 3.1.0
 
 - Añade soporte a los bloques Carrito y Finalizar compra.
 
@@ -293,7 +293,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 3.0
+### 3.0.0
 
 - Añadida opción para crear tarifas con peso mínimo distinto de cero.
 - Añadida opción para crear tarifas repetitivas con un número máximo de tarifas.
@@ -327,7 +327,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 2.6
+### 2.6.0
 
 - Pequeños arreglos.
 - Mejora del rendimiento.
@@ -358,7 +358,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 2.5
+### 2.5.0
 
 - Añadida opción para excluir el envío por atributos. **Actualización patrocinada por [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 - Añadido filtro `apg_shipping_label`.
@@ -401,7 +401,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 2.4
+### 2.4.0
 
 - Añadida opción para excluir métodos de envío de la misma zona de envío. **Actualización patrocinada por [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 
@@ -466,7 +466,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Pequeños arreglos.
 
-### 2.3
+### 2.3.0
 
 - Añadidas opciones para excluir el envío por categorías y etiquetas de producto. **Actualización patrocinada por [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 - Actualización de captura de pantalla.
@@ -551,7 +551,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Prevención de error en caso de estar desactivado WooCommerce.
 
-### 2.2
+### 2.2.0
 
 - Soporte para ocultar medios de pago.
 
@@ -559,7 +559,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Arreglo de error en la clave de rol de usuario.
 
-### 2.1
+### 2.1.0
 
 - Soporte de roles de usuario para no realizar envíos gratuitos. **Actualización patrocinada por [**Dermoder**](http://dermoder.com)** 
 - Soporte de tarifas por total de pedido. **Actualización patrocinada por [**Marketing Paradise**](https://mkparadise.com)**
@@ -614,7 +614,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Soporte para múltiples gastos de envío por zona de envío.
 
-### 2.0
+### 2.0.0
 
 - Compatibilidad completa con WooCommerce 2.6. **Nota: No es compatible con versiones anteriores a 2.6.0, tampoco su configuración.**
 
@@ -665,7 +665,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 - Eliminación de Warning que aparecía al crear nuevos gastos de envío.
 - Actualización de la captura de pantalla.
 
-### 1.9
+### 1.9.0
 
 - Actualización del formulario que permite crear nuevos métodos de envío APG y creación de nuevas funciones que permiten sincronizarlo con las nuevas funcionalidades de WooCommerce 2.4.
 - Actualización de idiomas.
@@ -688,7 +688,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Eliminación de mensaje que aparecía en el checkout.
 
-### 1.8
+### 1.8.0
 
 - Arreglo del cálculo de medidas.
 - Arreglo de error que mostraba clases de envío en blanco.
@@ -787,7 +787,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Arreglo de error que no tenía en cuenta el país de origen en los grupos de códigos postales y provincias o estados.
 
-### 1.7
+### 1.7.0
 
 - Arreglo de un error que se producía al crear gastos de envío adicionales.
 - Nueva interfaz y función de gestión de la opción Gastos de envío adicionales.
@@ -814,7 +814,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Arreglo de error que no tenía en cuenta los grupos a no atender.
 
-### 1.6
+### 1.6.0
 
 - Permite vincular el envío con una, varias o todas las clases de envío del sistema.
 - Permite crear tarifas no ascendentes.
@@ -830,7 +830,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 - Arreglo de error que borraba toda la configuración al desactivar el plugin.
 - Corrección menor que evita la aparición de un código de error al recopilar información sobre el plugin.
 
-### 1.5
+### 1.5.0
 
 - Arreglo de error detectado en el campo grupo global.
 - Añadida selección de impuestos para el campo grupo global.
@@ -843,7 +843,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Arreglo de error que aparecía al recopilar información sobre los medios de cobro.
 
-### 1.4
+### 1.4.0
 
 - Arreglo de error en el cálculo del peso del pedido con variaciones de productos virtuales.
 - Arreglo de error en el cálculo del impuesto.
@@ -876,15 +876,15 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Actualización del enlace de Ajustes.
 
-### 1.3
+### 1.3.0
 
 - Actualización del código para que sea 100% compatible con la última versión de WooCommerce. **Ojo: No es compatible con versiones anteriores a WooCommerce 2.1.0.** 
 
-### 1.2
+### 1.2.0
 
 - Añadida nueva función que limpia la base de datos al desinstalar el plugin.
 
-### 1.1
+### 1.1.0
 
 - Añadida opción para seleccionar múltiples pasarelas de pago específicas para el gasto de envío.
 
@@ -896,18 +896,18 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Eliminación de imagen externa por otra local.
 
-### 1.0
+### 1.0.0
 
 - Actualización de las hojas de estilo acorde al nuevo WordPress.
 - Arreglo de pequeños errores en el código.
 
-### 0.9
+### 0.9.0
 
 - Añadida nueva opción que oculta el coste del envío en caso de estar habilitado WooCommerce - APG Free Postcode/State/Country Shipping.
 - Oculta o muestra las opciones *Añadir países a específicos* y *Añadir grupo global* en función de la configuración de WooCommerce.
 - Actualización de la captura de pantalla.
 
-### 0.8
+### 0.8.0
 
 - Añadida opción para crear un grupo global, con soporte para todos los países no incluidos en el resto de grupos.
 - Arreglo de un error que mostraba un mensaje de error en países sin provincias (estados).
@@ -921,7 +921,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Arreglo de error en la selección de la pasarela de pago específica.
 
-### 0.7
+### 0.7.0
 
 - Añadida opción para seleccionar una pasarela de pago específica para el gasto de envío.
 - Añadida opción para indicar grupos de código postal y/o provincia (estado) donde no se atenderán los pedidos.
@@ -948,7 +948,7 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 - Control de la existencia de los parámetros de configuración.
 - Añadidos nuevos enlaces.
 
-### 0.6
+### 0.6.0
 
 - Añadida opción de crear tarifas basadas exclusivamente en dimensiones.
 
@@ -956,31 +956,31 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 
 - Arreglo del archivo ZIP.
 
-### 0.5
+### 0.5.0
 
 - Añadido soporte de medidas.
 - Añadida opción para devolver, o no, el precio máximo en caso de exceso de peso o dimensiones.
 - Rediseño de la pantalla de configuración.
 - Arreglos menores en el código.
 
-### 0.4
+### 0.4.0
 
 - Arreglo de fallo en el guardado de configuraciones de gastos de envío adicionales.
 - Arreglo de fallo en el idioma español.
 
-### 0.3
+### 0.3.0
 
 - Añadido campo Coste adicional.
 - Añadidos tipos de impuestos por grupos.
 
-### 0.2
+### 0.2.0
 
 - Pequeñas modificaciones y arreglos de código.
 - Inclusión de enlaces.
 - Actualización de los textos de información.
 - Añadido campo Gastos de envío adicionales para poder crear nuevos Gastos de envío.
 
-### 0.1
+### 0.1.0
 
 - Versión inicial.
 

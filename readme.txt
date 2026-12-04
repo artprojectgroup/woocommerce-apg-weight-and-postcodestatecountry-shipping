@@ -172,7 +172,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes.
 = 3.6.0.1 =
 * Small fixes.
-= 3.6 =
+= 3.6.0 =
 * Added the `apg_shipping_final_label` filter.
 * Added phpDocs in the code.
 * Small fixes.
@@ -180,7 +180,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes.
 = 3.5.0.1 =
 * Small fixes.
-= 3.5 =
+= 3.5.0 =
 * Fixed rate handling when the "Return the maximum price" option is enabled.
 * Fixed debug display in the classic environment (non-blocks).
 * Small fixes.
@@ -188,13 +188,13 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes.
 = 3.4.1 =
 * Small fixes.
-= 3.4 =
+= 3.4.0 =
 * Fixed the handling of rates with decimal weights.
 * Limited the display of the debug option to administrator users.
 * Small fixes.
 = 3.3.0.1 =
 * Small fixes.
-= 3.3 =
+= 3.3.0 =
 * Added option to create rates with a minimum weight greater than zero.
 * Added option to create repetitive rates with a maximum number of steps.
 * Improved the debug option.
@@ -208,16 +208,16 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Version 2.6.5 temporarily restored.
 = 3.2.0.1 = 
 * Fix in rate calculation.
-= 3.2 =
+= 3.2.0 =
 * Refactoring of the code responsible for managing the rates and calculating the total shipping cost.
 * Added option to copy the debug text to the clipboard.
-= 3.1 =
+= 3.1.0 =
 * Adds support for the Cart and Checkout blocks.
 = 3.0.0.2 = 
 * Small fixes.
 = 3.0.0.1 = 
 * Small fixes.
-= 3.0 =
+= 3.0.0 =
 * Added option to create rates with a minimum weight greater than zero.
 * Added option to create repetitive rates with a maximum number of steps.
 * Improved the debug option.
@@ -237,7 +237,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes.
 = 2.6.0.1 = 
 * Small fixes.
-= 2.6 = 
+= 2.6.0 = 
 * Small fixes.
 * Improved performance.
 = 2.5.0.6 = 
@@ -254,7 +254,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes.
 = 2.5.0.1 = 
 * Small fixes.
-= 2.5 =
+= 2.5.0 =
 * Added option to exclude attributes. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 * Added `apg_shipping_label ` filter.
 * Screenshot updated.
@@ -277,7 +277,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes.
 = 2.4.0.1 = 
 * Small fixes.
-= 2.4 = 
+= 2.4.0 = 
 * Added option to exclude shipping methods from the same shipping zone. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 = 2.3.2.3 = 
 * Small fixes.
@@ -310,7 +310,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Small fixes in the exclusion of shipping by product categories and tags.
 = 2.3.0.1 = 
 * Small fixes.
-= 2.3 = 
+= 2.3.0 = 
 * Added options to exclude shippings by product categories and tags. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 * Screenshot updated.
 = 2.2.3.4 = 
@@ -355,11 +355,11 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Error prevention in My account page.
 = 2.2.0.1 = 
 * Error prevention if WooCommerce is disabled.
-= 2.2 = 
+= 2.2.0 = 
 * Support to hide payment gateways.
 = 2.1.0.1 =
 * Fixed user role key.
-= 2.1 =
+= 2.1.0 =
 * Support to limit free shipping by user roles. **Update sponsored by [**Dermoder**](http://dermoder.com)**
 * Support to shipping rates per cart total. **Update sponsored by [**Marketing Paradise**](https://mkparadise.com)**
 * Support to select the highest shipping class rate.
@@ -390,7 +390,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Fixed bug with shipping classes management.
 = 2.0.1 =
 * Added support for multiple shipping methods per shipping zone.
-= 2.0 =
+= 2.0.0 =
 * WooCommerce 2.6 fully compatibility. **Note: Not compatible with WooCommerce versions earlier than 2.6.0, including it setting.**
 = 1.9.3.1 =
 * Created a security alert for the next version 2.0.
@@ -417,7 +417,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 = 1.9.0.1 =
 * Warning deleted when added a new shipping.
 * Updated screenshot.
-= 1.9 =
+= 1.9.0 =
 * Updated form that allows create new APG Shipping and creating new functions to synchronize it with WooCommerce 2.4 new features.
 * Updated translations.
 * Updated screenshot.
@@ -430,7 +430,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Portuguese (Brasil) translation by [**Danilo Lopes da Silva**](http://www.armarinhosdonaflor.com.br/).
 = 1.8.0.1 =
 * Deleted message showed on checkout.
-= 1.8 =
+= 1.8.0 =
 * Size calculation fix.
 * Fixed error showed with blank shipping classes.
 * Fixed bug detected when updating specific countries.
@@ -485,7 +485,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Fixed bug detected in mixed rates (weight and size).
 = 1.7.1 =
 * Fixed bug that didn’t consider the origin country in post codes and states or provinces groups.
-= 1.7 =
+= 1.7.0 =
 * Fixed an error that occurred when creating additional shipping.
 * New interface and management function to add additional shipping.
 * Optimization code of **WC - APG Weight Shipping** to consume minimum resources amount possible. Thanks *Óscar de la Mata Casasola* for the warning.
@@ -500,7 +500,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Fixed bug in rates calculations.
 = 1.6.1 =
 * Fixed bug using no attend groups.
-= 1.6 =
+= 1.6.0 =
 * Allows shipping with one, several or all shipping classes.
 * Allows creating non-rising rates.
 * New links and icons.
@@ -510,14 +510,14 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 = 1.5.1 =
 * Fixed bug that erased all settings with plugin deactivation.
 * Minor fix that prevents an error when collecting information about the plugin.
-= 1.5 =
+= 1.5.0 =
 * Fixed bug detected in global group.
 * Added tax selection for global group field.
 = 1.4.2 =
 * Donation link update.
 = 1.4.1 =
 * Minor fix that prevents error code showed when collecting gateways.
-= 1.4 =
+= 1.4.0 =
 * Fixed bug in weight calculation with virtual products variations.
 * Fixed bug in tax calculation.
 * Minor fix that prevents an error when collecting information about the plugin.
@@ -536,24 +536,24 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Deleting error message that appeared with WooCommerce set to sell in all countries.
 = 1.3.1 =
 * Updated Settings link.
-= 1.3 =
+= 1.3.0 =
 * Update code to be 100% compatible with the latest version of WooCommerce. **Note: Not compatible with WooCommerce versions earlier than 2.1.0.**
-= 1.2 =
+= 1.2.0 =
 * New feature to clean database with uninstallation.
-= 1.1 =
+= 1.1.0 =
 * Added option to select multiple gateways for specific shipping.
 = 1.0.2 =
 * Added error showed with empty fields.
 = 1.0.1 =
 * Replace external image by local image.
-= 1.0 =
+= 1.0.0 =
 * Updated style sheets with new WordPress style.
 * Fixed small bugs in the code.
-= 0.9 =
+= 0.9.0 =
 * Added new option to hide shipping cost when WooCommerce - APG Free Postcode/State/Country Shipping is enabled.
 * Hide or show options *Add countries to specific* and *Add global group* depending WooCommerce settings.
 * Updated screenshot.
-= 0.8 =
+= 0.8.0 =
 * Added option to create a global group, with support for all countries not included in the other groups.
 * Fixed bug that showed an error message in countries without states (provinces).
 * Updated screenshot.
@@ -561,7 +561,7 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 * Fixed bug displaying all gateways in the other shipping.
 = 0.7.1 =
 * Fixed bug with specific gateway selection.
-= 0.7 =
+= 0.7.0 =
 * Added option to select specific gateway per shipping.
 * Added option to indicate post code and/or state (province) groups where orders can’t be attended.
 = 0.6.4 =
@@ -578,27 +578,27 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 = 0.6.1 =
 * Setting configuration existence control.
 * Added new links.
-= 0.6 =
+= 0.6.0 =
 * Added option to create size rates.
 = 0.5.1 =
 * ZIP file fixed.
-= 0.5 =
+= 0.5.0 =
 * Added measures support.
 * Added option to return, or not, the maximum price when order excess weight or size.
 * Screen settings redesign.
 * Minor fixes in the code.
-= 0.4 =
+= 0.4.0 =
 * Fixed bug with additional shipping configurations saving.
 * Fixed bug in Spanish language.
-= 0.3 =
+= 0.3.0 =
 * Added Additional fee field.
 * Added tax types per group.
-= 0.2 =
+= 0.2.0 =
 * Small code modifications and arrangements.
 * Inclusion of links.
 * Updated information texts.
 * New additional shipping field to create new shipping.
-= 0.1 =
+= 0.1.0 =
 * Initial version.
 
 == Upgrade Notice ==

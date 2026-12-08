@@ -2,7 +2,7 @@
 /*
 Plugin Name: WC - APG Weight Shipping
 Requires Plugins: woocommerce
-Version: 3.15.1
+Version: 3.15.2
 Plugin URI: https://wordpress.org/plugins/woocommerce-apg-weight-and-postcodestatecountry-shipping/
 Description: Add to WooCommerce the calculation of shipping costs based on the order weight and postcode, province (state) and country of customer's address. Lets you add an unlimited shipping rates. Created from <a href="https://profiles.wordpress.org/andy_p/" target="_blank">Andy_P</a> <a href="https://wordpress.org/plugins/awd-weightcountry-shipping/" target="_blank"><strong>AWD Weight/Country Shipping</strong></a> plugin and the modification of <a href="https://wordpress.org/support/profile/mantish" target="_blank">Mantish</a> published in <a href="https://gist.github.com/Mantish/5658280" target="_blank">GitHub</a>.
 Author URI: https://artprojectgroup.es/
@@ -37,7 +37,7 @@ define( 'DIRECCION_apg_shipping', plugin_basename( __FILE__ ) );
  * Constante con la versión actual del plugin.
  * @var string
  */
-define( 'VERSION_apg_shipping', '3.15.1' );
+define( 'VERSION_apg_shipping', '3.15.2' );
 
 // Funciones generales de APG.
 include_once __DIR__ . '/includes/admin/funciones-apg.php';
@@ -1653,14 +1653,12 @@ function apg_shipping_requiere_wc() {
 function apg_shipping_desinstalar() {
     global $wpdb;
     
-    // Elimina opciones residuales del plugin en desinstalación. Cache no necesaria aquí..
     // Sin comodín inicial y con los guiones bajos escapados: el patrón anterior también borraba opciones ajenas que contuvieran el nombre.
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Limpieza de las opciones propias del plugin al desinstalarlo; no hay caché que mantener.
     $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'woocommerce\_apg\_shipping\_%'" );
-    // Borra los transientes antiguos.  Cache no necesaria aquí..
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Borra los datos temporales del plugin al desinstalarlo; no hay caché que mantener.
     $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_apg\_shipping\_%'" );
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Borra la caducidad de esos datos temporales al desinstalar el plugin; no hay caché que mantener.
     $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_timeout\_apg\_shipping\_%'" );
     // Copias de seguridad y estado de las migraciones de la configuración.
     foreach ( [ 'apg_shipping_copias', 'apg_shipping_version_configuracion', 'apg_shipping_aviso_migracion', 'apg_shipping_migrando' ] as $opcion ) {

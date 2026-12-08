@@ -11,7 +11,7 @@ Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
 
-Stable tag: 3.15.1
+Stable tag: 3.15.2
 WC requires at least: 5.6
 
 WC tested up to: 11.3.1
@@ -131,6 +131,9 @@ Si necesitas ayuda para configurar o instalar **WC - APG Weight Shipping**, **Ar
 *En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.*
 
 ## Changelog
+
+### 3.15.2
+- Limpieza interna del código, sin cambios en el funcionamiento del plugin.
 
 ### 3.15.1
 - Seguridad: la depuración en la consola del navegador sólo la ven los gestores de la tienda, nunca los clientes ni los visitantes.

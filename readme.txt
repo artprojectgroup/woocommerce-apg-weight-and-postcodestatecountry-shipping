@@ -5,7 +5,7 @@ Tags: WooCommerce, Shipping, Weight, Dimensions
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.15.1
+Stable tag: 3.15.2
 WC requires at least: 5.6
 WC tested up to: 11.3.1
 License: GPLv3 or later
@@ -114,6 +114,9 @@ If you need help to configuring or installing **WC - APG Weight Shipping**, **Ar
 2. Screenshot of WC - APG Weight Shipping. APG Shipping Tab.
 
 == Changelog ==
+= 3.15.2 =
+* Internal code cleanup, with no changes in how the plugin works.
+
 = 3.15.1 =
 * Security: the browser-console debug information is shown only to shop managers, never to customers or visitors.
 * Each customer sees the shipping price of their own cart; the label with the price is no longer cached for everybody.
